@@ -11,6 +11,10 @@ public partial class test : ContentPage
     int now = 1;
     bool anim = false;
     bool initialized = false;
+    string mode = "";
+
+    int reward = 0;
+
     List<VisualElement> second = new List<VisualElement>();
     public test(string title_get, string dir_get)
     {
@@ -49,6 +53,76 @@ public partial class test : ContentPage
         {
             data[i/2,0] = content[i];
             data[i/2,1] = content[i + 1];
+        }
+        num.Text = $"Вопрос {now}/{count}";
+        question.Text = data[0, 0];
+        a1.Content = data[0, 1].Split(";")[0];
+        a2.Content = data[0, 1].Split(";")[1];
+        a3.Content = data[0, 1].Split(";")[2];
+        a4.Content = data[0, 1].Split(";")[3];
+
+        initialized = true;
+    }
+    public test(string title_get, string dir_get, string mode_get)
+    {
+        InitializeComponent();
+        mode = mode_get;
+
+        List<VisualElement> elements = new List<VisualElement>() { num, question, a1, a2, a3, a4, flexbox, finish, tresh };
+        second.Add(result);
+        foreach (VisualElement element in elements) element.Opacity = 0;
+        anim = true;
+
+        title = title_get;
+        dir = dir_get;
+        Title = title;
+
+        reset();
+
+        string testdir = "";
+        if (mode == "easy")
+        {
+            testdir = "easytests.txt";
+            reward = 1000;
+        }
+        if (mode == "hard")
+        {
+            testdir = "hardtests.txt";
+            reward = 3000;
+        }
+
+        List<string> lines = new List<string>();
+        using var stream = FileSystem.OpenAppPackageFileAsync(testdir).GetAwaiter().GetResult();
+        using var reader = new StreamReader(stream);
+
+        string line;
+        while ((line = reader.ReadLine()) != null)
+        {
+            lines.Add(line);
+        }
+
+        List<string> done = new List<string>();
+        List<int> nums = new List<int>();
+        Random rand = new Random();
+        while(nums.Count < 7)
+        {
+            int n = rand.Next(1, 1001);
+            if (!nums.Contains(n)) nums.Add(n);
+        }
+        foreach(int num in nums)
+        {
+            done.Add(lines[num * 2 - 2]);
+            done.Add(lines[num * 2 - 1]);
+        }
+
+        count = done.Count / 2;
+        data = new string[count, 2];
+        rights = new string[count];
+
+        for (int i = 0; i < done.Count; i += 2)
+        {
+            data[i / 2, 0] = done[i];
+            data[i / 2, 1] = done[i + 1];
         }
         num.Text = $"Вопрос {now}/{count}";
         question.Text = data[0, 0];
@@ -166,6 +240,12 @@ public partial class test : ContentPage
                 string comp = Preferences.Get("completed", "");
                 Preferences.Set("completed", comp + ";" + Title);
             }
+        }
+
+        if((float)n / (float)count >= 0.8)
+        {
+            int expe = Preferences.Get("exp", 0);
+            Preferences.Set("exp", expe + reward);
         }
 
         for(int i = 0; i < count;i++)

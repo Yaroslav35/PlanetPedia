@@ -26,24 +26,44 @@
             HorizontalOptions="Center"
             Margin="0,20,0,0"/>
                 <VerticalStackLayout x:Name="block1">
-                <Label 
-                    x:Name="lbl1"
-            Text="Характеристики"
-            FontSize="20"
-            FontAttributes="Bold"
-            Margin="15,20,0,0"/>
-                <Border x:Name="propertybox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
+                    <HorizontalStackLayout x:Name="lbl1">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="arr1_Tapped" />
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label 
+                            Text="Характеристики"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Margin="15,20,0,0"/>
+                        <Image 
+                            x:Name="arr1"
+                            Source="arrow.png"
+                            HeightRequest="10"
+                            Margin="10,27,5,5"
+                            Rotation="-90"/>
+                    </HorizontalStackLayout>
+                    <Border x:Name="propertybox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
                     <VerticalStackLayout x:Name="propertylist"></VerticalStackLayout>
                 </Border>
                 </VerticalStackLayout>
                 <VerticalStackLayout x:Name="block2">
-                <Label 
-                    x:Name="lbl2"
-            Text="Основная информация"
-            FontSize="20"
-            FontAttributes="Bold"
-            Margin="15,20,0,0"/>
-                <Border x:Name="aboutbox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
+                    <HorizontalStackLayout x:Name="lbl2">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="arr2_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label 
+                            Text="Основная информация"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Margin="15,20,0,0"/>
+                        <Image 
+                            x:Name="arr2"
+                            Source="arrow.png"
+                            HeightRequest="10"
+                            Margin="10,27,5,5"
+                            Rotation="-90"/>
+                    </HorizontalStackLayout>
+                    <Border x:Name="aboutbox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
                     <Label 
                 x:Name="about"
                 Text="Какой-то длинный текст" 
@@ -54,34 +74,64 @@
                 </Border>
                 </VerticalStackLayout>
                 <VerticalStackLayout x:Name="block3">
-                <Label 
-                    x:Name="lbl3"
-            Text="Интересные факты"
-            FontSize="20"
-            FontAttributes="Bold"
-    Margin="15,20,0,0"/>
-                <Border x:Name="uniquebox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
+                    <HorizontalStackLayout x:Name="lbl3">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="arr3_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label 
+                            Text="Интересные факты"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Margin="15,20,0,0"/>
+                        <Image 
+                            x:Name="arr3"
+                            Source="arrow.png"
+                            HeightRequest="10"
+                            Margin="10,27,5,5"
+                            Rotation="-90"/>
+                    </HorizontalStackLayout>
+                    <Border x:Name="uniquebox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
                     <VerticalStackLayout x:Name="uniquelist"></VerticalStackLayout>
                 </Border>
                 </VerticalStackLayout>
                 <VerticalStackLayout x:Name="block4">
-                    <Label 
-                    x:Name="lbl4"
-            Text="Спутники"
-            FontSize="20"
-            FontAttributes="Bold"
-            Margin="15,20,0,0"/>
-                <Border x:Name="moonsbox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
+                    <HorizontalStackLayout x:Name="lbl4">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="arr4_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label 
+                            Text="Спутники"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Margin="15,20,0,0"/>
+                        <Image 
+                            x:Name="arr4"
+                            Source="arrow.png"
+                            HeightRequest="10"
+                            Margin="10,27,5,5"
+                            Rotation="-90"/>
+                    </HorizontalStackLayout>
+                    <Border x:Name="moonsbox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
                     <VerticalStackLayout x:Name="moonslist" Margin="0,10,0,5"></VerticalStackLayout>
                 </Border>
                 </VerticalStackLayout>
                 <VerticalStackLayout x:Name="block5">
-                    <Label 
-                    x:Name="lbl5"
-            Text="Галерея"
-            FontSize="20"
-            FontAttributes="Bold"
-            Margin="15,20,0,0"/>
+                    <HorizontalStackLayout x:Name="lbl5">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="arr5_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label 
+                            Text="Галерея"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Margin="15,20,0,0"/>
+                        <Image 
+                            x:Name="arr5"
+                            Source="arrow.png"
+                            HeightRequest="10"
+                            Margin="10,27,5,5"
+                            Rotation="-90"/>
+                    </HorizontalStackLayout>
                 <Border x:Name="picbox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
                     <FlexLayout x:Name="piclist" Margin="0,10,0,5" Direction="Row" Wrap="Wrap" JustifyContent="Center" AlignItems="Center" AlignContent="Center">
 
@@ -89,20 +139,31 @@
                 </Border>
                 </VerticalStackLayout>
                 <VerticalStackLayout x:Name="block6">
-                <Label 
-                    x:Name="lbl6"
-            Text="Видео"
-            FontSize="20"
-            FontAttributes="Bold"
-            Margin="15,20,0,0"/>
-                <Border x:Name="vidbox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
+                    <HorizontalStackLayout x:Name="lbl6">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="arr6_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label 
+                            Text="Видео"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Margin="15,20,0,0"/>
+                        <Image 
+                            x:Name="arr6"
+                            Source="arrow.png"
+                            HeightRequest="10"
+                            Margin="10,27,5,5"
+                            Rotation="-90"/>
+                    </HorizontalStackLayout>
+                    <Border x:Name="vidbox" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
                     <VerticalStackLayout>
                         <Grid x:Name="vid" SizeChanged="vid_SizeChanged">
                             <WebView 
                             x:Name="web"
                             VerticalOptions="Fill"
                             HorizontalOptions="Fill"
-                            Margin="5"/>
+                            Margin="5"
+                                SizeChanged="web_SizeChanged"/>
                             <Label 
                             x:Name="pad"
                             Text=""
@@ -119,13 +180,23 @@
                 </Border>
                 </VerticalStackLayout>
                 <VerticalStackLayout x:Name="block7">
-                <Label 
-                    x:Name="lbl7"
-            Text="3D Просмотр"
-            FontSize="20"
-            FontAttributes="Bold"
-            Margin="15,20,0,0"/>
-                <Border x:Name="box3d" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
+                    <HorizontalStackLayout x:Name="lbl7">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="arr7_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label 
+                            Text="3D Просмотр"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Margin="15,20,0,0"/>
+                        <Image 
+                            x:Name="arr7"
+                            Source="arrow.png"
+                            HeightRequest="10"
+                            Margin="10,27,5,5"
+                            Rotation="-90"/>
+                    </HorizontalStackLayout>
+                    <Border x:Name="box3d" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
                     <VerticalStackLayout>
                         <Grid x:Name="third" SizeChanged="third_SizeChanged">
                             <WebView 
@@ -149,13 +220,23 @@
                 </Border>
                 </VerticalStackLayout>
                 <VerticalStackLayout x:Name="block8">
-                <Label 
-                    x:Name="lbl8"
-            Text="Тесты"
-            FontSize="20"
-            FontAttributes="Bold"
-            Margin="15,20,0,0"/>
-                <Border x:Name="tests" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
+                    <HorizontalStackLayout x:Name="lbl8">
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="arr8_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+                        <Label 
+                            Text="Тесты"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            Margin="15,20,0,0"/>
+                        <Image 
+                            x:Name="arr8"
+                            Source="arrow.png"
+                            HeightRequest="10"
+                            Margin="10,27,5,5"
+                            Rotation="-90"/>
+                    </HorizontalStackLayout>
+                    <Border x:Name="tests" Margin="10,5,10,0" BackgroundColor="#eeeeee" Stroke="Black">
                     <VerticalStackLayout x:Name="tests_stack">
 
                     </VerticalStackLayout>

@@ -30,18 +30,11 @@ public partial class offline : ContentPage
             {uranus,"uranus"},
             {neptune,"neptune"},
             {moon,"moon"},
+            {fobos,"fobos"},
             {io,"io"},
-            {callisto,"callisto"},
-            {ganymede,"ganymede"},
-            {europa,"europa"},
             {titan,"titan"},
-            {enceladus,"enceladus"},
-            {yapet,"yapet"},
             {titania,"titania"},
-            {oberon,"oberon"},
-            {tritone,"tritone"},
-            {voyager, "voyager"},
-            {ton, "ton"}
+            {tritone,"tritone"}
         };
 
 #if WINDOWS
@@ -162,41 +155,20 @@ public partial class offline : ContentPage
                 case "moon":
                     moon.IsChecked = true;
                     break;
+                case "fobos":
+                    fobos.IsChecked = true;
+                    break;
                 case "io":
                     io.IsChecked = true;
-                    break;
-                case "callisto":
-                    callisto.IsChecked = true;
-                    break;
-                case "ganymede":
-                    ganymede.IsChecked = true;
-                    break;
-                case "europa":
-                    europa.IsChecked = true;
                     break;
                 case "titan":
                     titan.IsChecked = true;
                     break;
-                case "enceladus":
-                    enceladus.IsChecked = true;
-                    break;
-                case "yapet":
-                    yapet.IsChecked = true;
-                    break;
                 case "titania":
                     titania.IsChecked = true;
                     break;
-                case "oberon":
-                    oberon.IsChecked = true;
-                    break;
                 case "tritone":
                     tritone.IsChecked = true;
-                    break;
-                case "voyager":
-                    voyager.IsChecked = true;
-                    break;
-                case "ton":
-                    ton.IsChecked = true;
                     break;
 
             }
@@ -224,8 +196,8 @@ public partial class offline : ContentPage
         List<string> add = new List<string>();
         List<string> delete = new List<string>();
         List<CheckBox> checks = new List<CheckBox>() {sun, mercury, venus, earth, mars, jupiter, saturn, uranus, 
-            neptune, moon, io, callisto, ganymede, europa, titan, enceladus,
-            yapet, titania, oberon, tritone, voyager, ton};
+            neptune, moon, io, titan,
+             titania,  tritone};
         foreach(CheckBox check in checks)
         {
             if(check.IsChecked)

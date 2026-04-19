@@ -1,4 +1,5 @@
 using CommunityToolkit.Maui.Views;
+using System.Net.NetworkInformation;
 using Microsoft.Maui.Controls.PlatformConfiguration;
 using MySqlConnector;
 using System.Data.Common;
@@ -20,6 +21,25 @@ public partial class card : ContentPage
 	bool anim = false;
 	bool opened = false;
 	int id = 0;
+
+	string imgsource = "";
+	bool isrun = false;
+	bool updated = false;
+
+	string htmlvid = "";
+	
+	Dictionary<string, string> htmlgal = new Dictionary<string, string>()
+	{
+		{"sun.png","sun.html"},
+        {"mercury.png","mercury.html"},
+        {"venus.png","venus.html"},
+        {"earth.png","earth.html"},
+        {"mars.png","mars.html"},
+        {"jupiter.png","jupiter.html"},
+        {"saturn.png","saturn.html"},
+        {"uranus.png","uranus.html"},
+        {"neptune.png","neptune.html"}
+    };
 
 	public card(string file_get, string file_moons_get, bool filemode_get, int id_get)
 	{
@@ -45,6 +65,8 @@ public partial class card : ContentPage
 		tests.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
 
 		if (filemode) read();
+
+		update();
 	}
 
 	private async void database()
@@ -190,6 +212,7 @@ public partial class card : ContentPage
 
 		title.Text = data[0];
 		img.Source = data[1];
+		imgsource = data[1];
 		properties = data[2].Split(";").ToList();
         about.Text = data[3];
         facts = data[4].Split(";").ToList();
@@ -266,7 +289,7 @@ public partial class card : ContentPage
 				Grid testbox = new Grid();
 				testbox.HeightRequest = 100;
 				testbox.Margin = new Thickness(10);
-				testbox.BackgroundColor = Microsoft.Maui.Graphics.Color.FromRgba(187, 187, 187, 255);
+				testbox.BackgroundColor = Microsoft.Maui.Graphics.Color.FromRgba(187, 187, 187, 100);
 				tests_stack.Add(testbox);
 
 				Image image = new Image();
@@ -336,7 +359,7 @@ public partial class card : ContentPage
 			moonslist.Children.Add(box);
 
 			BoxView bg = new BoxView();
-			bg.BackgroundColor = Microsoft.Maui.Graphics.Color.FromRgba(187,187,187,255);
+			bg.BackgroundColor = Microsoft.Maui.Graphics.Color.FromRgba(187,187,187,100);
 			bg.HeightRequest = 100;
 			bg.CornerRadius = 0;
 			bg.HorizontalOptions = LayoutOptions.Fill;
@@ -466,11 +489,17 @@ public partial class card : ContentPage
 #endif
 
         wikibox.Children.Add(wiki);
+
+		htmlvid = $@"<iframe src='{vid_url}' 
+        style='position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; border: none;'
+        allow='clipboard-write; autoplay' 
+        allowfullscreen>
+</iframe>";
     }
 
     protected async override void OnAppearing()
     {
-		try
+        try
 		{
 			if (!filemode)
 			{
@@ -498,6 +527,68 @@ public partial class card : ContentPage
 		anim = false;
     }
 
+    private async void update()
+    {
+        isrun = true;
+        while (isrun)
+        {
+            await Task.Delay(1000);
+            try
+            {
+                using var ping = new Ping();
+                var reply = await ping.SendPingAsync("8.8.8.8", 100);
+
+                if (reply.Status == IPStatus.Success)
+                {
+					if(!updated)
+					{
+						if (Preferences.Get("video", true))
+						{
+							web.Source = new HtmlWebViewSource() {Html = htmlvid};
+							full.IsVisible = true;
+						}
+						else
+						{
+							web.Source = "disabledvid.html";
+							full.IsVisible = false;
+						}
+						if (Preferences.Get("obj", true))
+						{
+							web3d.Source = obj_url;
+							web3d_full.IsVisible = true;
+						}
+						else
+						{
+							web3d.Source = "disabled3d.html";
+							web3d_full.IsVisible = false;
+						}
+						wiki.IsVisible = true;
+						updated = true;
+                    }
+					
+                }
+                else
+                {
+                    web.Source = "noint.html";
+                    web3d.Source = "noint.html";
+					wiki.IsVisible = false;
+					full.IsVisible = false;
+					web3d_full.IsVisible = false;
+					updated = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                web.Source = "noint.html";
+                web3d.Source = "noint.html";
+				wiki.IsVisible = false;
+				full.IsVisible = false;
+				web3d_full.IsVisible = false;
+				updated = false;
+            }
+        }
+    }
+
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
@@ -506,6 +597,7 @@ public partial class card : ContentPage
 			if (!filemode)
 			{
 				opened = false;
+				isrun = false;
 			}
 		}
 		catch { }
@@ -547,7 +639,8 @@ public partial class card : ContentPage
     }
 	private void OnImageTapped(object sender, EventArgs e, string path, string desc)
 	{
-		Navigation.PushAsync(new pictureview(path, desc, title.Text));
+		if (htmlgal.ContainsKey(imgsource)) Navigation.PushModalAsync(new web(htmlgal[imgsource], true));
+		else Navigation.PushModalAsync(new web("nopage.html", true));
 	}
 
     private void full_Clicked(object sender, EventArgs e)
@@ -568,5 +661,58 @@ public partial class card : ContentPage
     private void third_SizeChanged(object sender, EventArgs e)
     {
         pad2.Margin = new Thickness(10, third.Width / 2, 10, 9);
+    }
+
+	private void arr1_Tapped(object sender, EventArgs e)
+	{
+		arr1.Rotation *= -1;
+		if (arr1.Rotation < 0) propertybox.IsVisible = true;
+		else propertybox.IsVisible = false;
+	}
+    private void arr2_Tapped(object sender, EventArgs e)
+    {
+        arr2.Rotation *= -1;
+        if (arr2.Rotation < 0) aboutbox.IsVisible = true;
+        else aboutbox.IsVisible = false;
+    }
+    private void arr3_Tapped(object sender, EventArgs e)
+    {
+        arr3.Rotation *= -1;
+        if (arr3.Rotation < 0) uniquebox.IsVisible = true;
+        else uniquebox.IsVisible = false;
+    }
+    private void arr4_Tapped(object sender, EventArgs e)
+    {
+        arr4.Rotation *= -1;
+        if (arr4.Rotation < 0) moonsbox.IsVisible = true;
+        else moonsbox.IsVisible = false;
+    }
+    private void arr5_Tapped(object sender, EventArgs e)
+    {
+        arr5.Rotation *= -1;
+        if (arr5.Rotation < 0) picbox.IsVisible = true;
+        else picbox.IsVisible = false;
+    }
+    private void arr6_Tapped(object sender, EventArgs e)
+    {
+        arr6.Rotation *= -1;
+        if (arr6.Rotation < 0) vidbox.IsVisible = true;
+        else vidbox.IsVisible = false;
+    }
+    private void arr7_Tapped(object sender, EventArgs e)
+    {
+        arr7.Rotation *= -1;
+        if (arr7.Rotation < 0) box3d.IsVisible = true;
+        else box3d.IsVisible = false;
+    }
+    private void arr8_Tapped(object sender, EventArgs e)
+    {
+        arr8.Rotation *= -1;
+        if (arr8.Rotation < 0) tests.IsVisible = true;
+        else tests.IsVisible = false;
+    }
+
+    private void web_SizeChanged(object sender, EventArgs e)
+    {
     }
 }

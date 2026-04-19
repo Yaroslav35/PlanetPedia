@@ -17,18 +17,12 @@
         FontSize="30"
         FontAttributes="Bold"
         HorizontalOptions="Center" />
-                <Label 
+                    <Label 
                     x:Name="desc"
         Text="Данные картинки сгенерированы нейросетью"
         FontSize="16"
         HorizontalTextAlignment="Center"
         Margin="10,10"/>
-                <Label 
-                    x:Name="tg"
-        Text="Сюда можно прислать свои картинки: @tezor8"
-        FontSize="16"
-        HorizontalTextAlignment="Center"
-        Margin="10,0"/>
                 </VerticalStackLayout>
                 <Frame x:Name="f1" HeightRequest="400" WidthRequest="350" Margin="0,20,0,0" BorderColor="Black">
                     <Grid>

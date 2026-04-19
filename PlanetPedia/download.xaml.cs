@@ -7,28 +7,21 @@ public partial class download : ContentPage
 {
 	Dictionary<string, string> urls = new Dictionary<string, string>()
 	{
-		{"sun", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/72t_PHGoinBpYw"},
-		{"mercury", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/_AISAGiOukZsfg"},
-        {"venus", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/PNCguW6gYLB2qA"},
-        {"earth", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/Ue1qULQh-gECxA"},
-        {"mars", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/AYhwVo5dVZUaew"},
-        {"jupiter", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/k6-sTFDRxa2kLw"},
-        {"saturn", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/Xs5pv-lRZ7wWYw"},
-        {"uranus", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/LgOEOd4O5-qqyA"},
-        {"neptune", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/-2xl-ZtSEPTgZA"},
-        {"moon", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/cwP6kv45W3G2sw"},
-        {"io", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/JSuAak0nIyqpMQ"},
-        {"callisto", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/R5yF97RDqG-Tvw"},
-        {"ganymede", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/nwtSDAshOTDQ7A"},
-        {"europa", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/yplw_cZ1VDjgRQ"},
-        {"titan", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/ASXqS8hVTGf2cQ"},
-        {"enceladus", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/R8Y-12wSX3eb6w"},
-        {"yapet", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/DPuQfUySNHaf0A"},
-        {"titania", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/1d6C_TRAhT5OcQ"},
-        {"oberon", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/pJryik1PPnbV8Q"},
-        {"tritone", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/5G4poH5m5QXuNg"},
-        {"voyager", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/PshjB2eWgsTCFA"},
-        {"ton", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.ru/i/pcc0PFssCKHDPg"}
+		{"sun", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/DGdnPfNnqHEvrw"},
+		{"mercury", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/GkICFPOwd9J2Cw"},
+        {"venus", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/kTqxQJj7dVenrw"},
+        {"earth", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/zLWXlP4PEfJtAg"},
+        {"mars", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/yoJRP3C3_CgrWg"},
+        {"jupiter", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/GoAc4xQwkQKA5g"},
+        {"saturn", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/TLW-FDl2zkBk6g"},
+        {"uranus", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/umQCEuX7mcn72A"},
+        {"neptune", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/mMgFE1al2NRPQA"},
+        {"moon", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/uW6DAhxz5ilVuQ"},
+        {"fobos", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/l6WhWlFDy-vfbg"},
+        {"io", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/ILDP4jc0Z5qFEg"},
+        {"titan", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/HNkR-cjf9_wn_A"},
+        {"titania", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/d3NWM1iIrN7sVA"},
+        {"tritone", "https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/ybGFqoyPlIP3yQ"}
     };
     List<string> add, delete;
     string android_dir;

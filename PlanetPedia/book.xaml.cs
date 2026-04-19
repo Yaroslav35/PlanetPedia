@@ -115,26 +115,7 @@ public partial class book : ContentPage
 
                     for (int i = 0; i < names.Count; i++)
                     {
-                        string author = "";
-                    using (var conn = new MySqlConnection(SQLClass.CONNECTION_STRING))
-                    {
-                        await conn.OpenAsync();
-                        MySqlCommand cmd1 = new MySqlCommand($"SELECT name FROM users WHERE id = '{userids[i]}'", conn);
-                        try
-                        {
-                            DbDataReader reader = cmd1.ExecuteReader();
-                            while (reader.Read())
-                            {
-                                author = reader.GetString(0);
-                            }
-                            reader.Close();
-                            Console.WriteLine();
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine(ex.Message);
-                        }
-                    }
+                    string author = "";
 
                         Border pagebox = new Border()
                         {

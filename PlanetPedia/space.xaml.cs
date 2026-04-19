@@ -1,4 +1,7 @@
+using CommunityToolkit.Maui.Behaviors;
+using Microsoft.Maui.Controls;
 using Microsoft.Maui.Graphics;
+using System;
 using System.Diagnostics;
 
 namespace PlanetPedia;
@@ -13,7 +16,7 @@ public partial class space : ContentPage
     bool anim = false;
     Dictionary<int, string> titles = new Dictionary<int, string>()
         {
-            {1, "Заморожённый январь"},
+            {1, "Замороженный январь"},
             {2, "Звёздный февраль" },
             {3, "Галактический март" },
             {4, "Планетарный апрель" },
@@ -30,7 +33,7 @@ public partial class space : ContentPage
 	{
 		InitializeComponent();
 
-        List<VisualElement> elements = new List<VisualElement>() {title, bor1, bor2, bor3, bor4, bor5, bor6};
+        List<VisualElement> elements = new List<VisualElement>() {title, bor1, bor2, bor3, bor4, bor5, bor6, bor7};
         foreach (VisualElement element in elements) element.Opacity = 0;
         anim = true;
 
@@ -40,12 +43,15 @@ public partial class space : ContentPage
         bor4.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
         bor5.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
         bor6.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
+        bor7.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
+
+        maxlevel.IsVisible = false;
     }
 
     protected async override void OnAppearing()
     {
         base.OnAppearing();
-        List<VisualElement> elements = new List<VisualElement>() { title, bor1, bor2, bor3, bor4, bor5, bor6};
+        List<VisualElement> elements = new List<VisualElement>() { title, bor1, bor2, bor3, bor4, bor5, bor6, bor7};
         expe = Preferences.Get("exp",0);
         while (expe >= 100 * lvl && lvl <= 100)
         {
@@ -178,8 +184,94 @@ public partial class space : ContentPage
                 if (i <= 80 && i > 60) stair.TextColor = Colors.White;
                 else stair.TextColor = Colors.Black;
 
+                //отрисовка карт достижений
+                if (i == 10 || i == 50 || i == 100)
+                {
+                    Image card = new Image()
+                    {
+                        HeightRequest = 50,
+                        Margin = new Thickness(5),
+                        Rotation = -10,
+                        Source = "animecard.png",
+                        HorizontalOptions = LayoutOptions.Center
+                    };
+                    way.Children.Add(card);
+                    Label desc = new Label()
+                    {
+                        Text = "Новое достижение!",
+                        HorizontalTextAlignment = TextAlignment.Center,
+                        Margin = new Thickness(5, 5, 5, 20)
+                    };
+                    way.Children.Add(desc);
+                }
+
                 if (lvl == i && lvl != 100) way.Children.Add(separator);
+
             }
+            //отрисовка престижа
+            Label progress = new Label()
+            {
+                Text = "",
+                FontSize = 28,
+                HorizontalTextAlignment = TextAlignment.Center,
+                Margin = new Thickness(10,20,10,10),
+                TextColor = Colors.DarkBlue,
+                FontAttributes = FontAttributes.Bold
+            };
+
+            int prestige = 0;
+            if(Preferences.Get("exp",0) >= 495000)
+            {
+                int prestigeexp = Preferences.Get("exp",0) - 495000;
+                prestige = prestigeexp / 10000;
+                progress.Text = $"{prestigeexp % 10000} / 10000";
+            }
+
+            Label prestigelbl = new Label()
+            {
+                Text = "Престиж",
+                TextColor = Colors.DarkBlue,
+                FontSize = 52,
+                FontAttributes = FontAttributes.Bold,
+                HorizontalTextAlignment = TextAlignment.Center,
+                Margin = new Thickness(10, 40, 10, 0)
+            };
+            way.Children.Add(prestigelbl);
+            Label prestigedesc = new Label()
+            {
+                Text = "Зарабатывай престиж за очки свыше 100 уровня",
+                TextColor = Colors.DarkBlue,
+                FontSize = 18,
+                HorizontalTextAlignment = TextAlignment.Center,
+                Margin = new Thickness(10, 10, 10, 20)
+            };
+            way.Children.Add(prestigedesc);
+            Button prestigeico = new Button()
+            {
+                Text = (prestige + 1).ToString(),
+                FontSize = 80,
+                FontAttributes = FontAttributes.Bold,
+                TextColor = Colors.DarkBlue,
+                WidthRequest = 200,
+                HeightRequest = 200,
+                CornerRadius = 100,
+                BorderColor = Colors.DarkBlue,
+                BorderWidth = 7,
+                HorizontalOptions = LayoutOptions.Center,
+                Margin = new Thickness(10,30,10,0)
+            };
+            var gradientBrush1 = new LinearGradientBrush
+            {
+                StartPoint = new Point(0, 0),
+                EndPoint = new Point(1, 1)
+            };
+
+            gradientBrush1.GradientStops.Add(new GradientStop(Colors.Blue, 0.0f));
+            gradientBrush1.GradientStops.Add(new GradientStop(Colors.Aqua, 0.5f));
+            gradientBrush1.GradientStops.Add(new GradientStop(Colors.LightBlue, 1f));
+            prestigeico.Background = gradientBrush1;
+            way.Children.Add(prestigeico);
+            way.Children.Add(progress);
         }
         else
         {
@@ -239,6 +331,7 @@ public partial class space : ContentPage
             gradientBrush.GradientStops.Add(new GradientStop(Colors.Magenta, 1.0f));
 
             levelico.Background = gradientBrush;
+            maxlevelico.Background = gradientBrush;
         }
 
         if (lvl <= 80 && lvl > 60) levelico.TextColor = Colors.White;
@@ -280,8 +373,36 @@ public partial class space : ContentPage
             levelico.Text = lvl.ToString();
             level.Text = $"Уровень {lvl}";
             if (lvl < 100) exp.Text = $"Опыт: {expe} / {lvl * 100}";
-            else exp.Text = "Опыт: MAX";
-            color();
+
+            int prestige = 0;
+            expe = Preferences.Get("exp", 0);
+            if (expe >= 495000)
+            {
+                int prestigeexp = Preferences.Get("exp", 0) - 495000;
+                prestige = prestigeexp / 10000;
+                level.Text = prestige.ToString();
+                exp.Text = $"Опыт: {prestigeexp % 10000} / 10000";
+                level.Text = $"Престиж {prestige + 1}";
+                levelico.Text = (prestige + 1).ToString();
+                levelico.TextColor = Colors.DarkBlue;
+                level.TextColor = Colors.DarkBlue;
+                exp.TextColor = Colors.DarkBlue;
+
+                maxlevel.IsVisible = true;
+
+                var gradientBrush1 = new LinearGradientBrush
+                {
+                    StartPoint = new Point(0, 0),
+                    EndPoint = new Point(1, 1)
+                };
+
+                gradientBrush1.GradientStops.Add(new GradientStop(Colors.Blue, 0.0f));
+                gradientBrush1.GradientStops.Add(new GradientStop(Colors.Aqua, 0.5f));
+                gradientBrush1.GradientStops.Add(new GradientStop(Colors.LightBlue, 1f));
+                levelico.Background = gradientBrush1;
+                levelico.BorderColor = Colors.DarkBlue;
+            }
+            else color();
 
             List<int> days = new List<int>();
             List<string> dates = Preferences.Get("dates", "").Split(";").ToList();
@@ -349,5 +470,10 @@ public partial class space : ContentPage
     private void book_Clicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new book());
+    }
+
+    private void testb_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new randomtest());
     }
 }

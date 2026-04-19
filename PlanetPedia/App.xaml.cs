@@ -5,6 +5,8 @@
         public App()
         {
             InitializeComponent();
+
+            var _achievementService = new AchievementService();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

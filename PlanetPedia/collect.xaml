@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlanetPedia.collect"
+             Title="collect">
+    <Grid>
+        <Image Source="cosmos.png"
+           Opacity="0.9"
+           Aspect="AspectFill"/>
+        <ScrollView>
+            <VerticalStackLayout>
+                <Button 
+                    x:Name="back"
+                    Text="Назад..."
+                    TextColor="White"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    Background="Transparent"
+                    HorizontalOptions="Start"
+                    Clicked="back_Clicked"/>
+                <Label 
+                    Text="Коллекция карт"
+                    TextColor="White"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,20,0,0"/>
+                <Label 
+                    Text="Выполняй достижения и открывай карты"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    Margin="0,10,0,0"/>
+                <Label 
+                    x:Name="solarsystem"
+                    Text="Солнечная система"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    FontSize="20"
+                    Margin="0,70,0,0"/>
+                <FlexLayout Direction="Row" AlignContent="Center" AlignItems="Center" Wrap="Wrap" JustifyContent="Center" Margin="20,50">
+                    <VerticalStackLayout x:Name="suncont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="sun" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="sun_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="suntext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="mercurycont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="mercury" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0" Margin="0,5">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="mercury_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="mercurytext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="venuscont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="venus" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0" Margin="0,5">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="venus_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="venustext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="earthcont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="earth" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="earth_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="earthtext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="marscont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="mars" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="mars_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="marstext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="jupitercont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="jupiter" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="jupiter_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="jupitertext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="saturncont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="saturn" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="saturn_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="saturntext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="uranuscont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="uranus" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="uranus_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="uranustext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="neptunecont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="neptune" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="neptune_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="neptunetext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="plutocont" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="pluto" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="pluto_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="plutotext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                </FlexLayout>
+
+                <Label 
+                    x:Name="explorers"
+                    Text="Освоители космоса"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    FontSize="20"
+                    Margin="0,70,0,0"/>
+                <FlexLayout Direction="Row" AlignContent="Center" AlignItems="Center" Wrap="Wrap" JustifyContent="Center" Margin="20,50">
+                    <VerticalStackLayout x:Name="level10coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level10" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level10_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level10text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="level50coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level50" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level50_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level50text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="level100coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level100" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level100_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level100text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="scientistcoun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="scientist" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="scientist_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="scientisttext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="explorercoun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="explorer" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="explorer_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="explorertext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                </FlexLayout>
+
+                <Label 
+                    x:Name="secrets"
+                    Text="Тайны Вселенной"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    FontSize="20"
+                    Margin="0,70,0,0"/>
+                <FlexLayout Direction="Row" AlignContent="Center" AlignItems="Center" Wrap="Wrap" JustifyContent="Center" Margin="20,50">
+                    <VerticalStackLayout x:Name="deepcoun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="deep" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="deep_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="deeptext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="trescoun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="tres" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="tres_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="trestext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="supportcoun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="support" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="support_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="supporttext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                </FlexLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

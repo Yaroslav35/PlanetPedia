@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 using ZXing.Net.Maui.Controls;
-using CommunityToolkit.Maui;
 
 using CommunityToolkit.Maui;
 
@@ -13,8 +12,8 @@ namespace PlanetPedia
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
                 .UseBarcodeReader()
-                .UseMauiCommunityToolkitMediaElement()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -22,6 +21,7 @@ namespace PlanetPedia
                     fonts.AddFont("FriendlySans-Regular.ttf", "FriendlySans");
                 });
 
+            builder.Services.AddSingleton<AchievementService>();
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif

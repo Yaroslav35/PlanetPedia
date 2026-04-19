@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlanetPedia.achievement"
+             Title="achievement">
+    <Grid>
+        <Image Source="cosmos.png"
+               Opacity="0.9"
+               Aspect="AspectFill"/>
+        <ScrollView>
+            <VerticalStackLayout x:Name="wid" SizeChanged="VerticalStackLayout_SizeChanged">
+                <Button 
+                    x:Name="back"
+                    Text="Назад..."
+                    TextColor="White"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    Background="Transparent"
+                    HorizontalOptions="Start"
+                    Clicked="back_Clicked"/>
+                <Label 
+                    x:Name="title"
+                    Text="???"
+                    HorizontalTextAlignment="Center"
+                    TextColor="White"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    Margin="10,0"/>
+                <Image 
+                    x:Name="img"
+                    WidthRequest="200"
+                    Margin="0,40,0,0"
+                    Rotation="-10"
+                    RotationY="1"
+                    Source="questionanime.jpeg">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="img_Tapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <Label 
+                    Text="Описание карты"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    Margin="25,60,0,0"/>
+                <Border x:Name="cont1" Stroke="#aaaaaa" Margin="20,5,20,20">
+                    <VerticalStackLayout>
+                        <Label 
+                            x:Name="desc"
+                            Text="---"
+                            Margin="5"
+                            FontAttributes="Italic"
+                            TextColor="White"
+                            FontSize="22"
+                            HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+                <Label 
+                    Text="Способ получения"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    Margin="25,10,0,0"/>
+                <Border x:Name="cont2" Stroke="#aaaaaa" Margin="20,5,20,20">
+                    <VerticalStackLayout>
+                        <Label 
+                            x:Name="condition"
+                            Text="---"
+                            Margin="5"
+                            FontAttributes="Italic"
+                            TextColor="White"
+                            FontSize="22"
+                            HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button 
+                    x:Name="anim"
+                    Text="Анимация получения"
+                    WidthRequest="200"
+                    Margin="20,10,20,20"
+                    BorderColor="#aaaaaa"
+                    TextColor="White"
+                    BorderWidth="2"
+                    Clicked="anim_Clicked"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

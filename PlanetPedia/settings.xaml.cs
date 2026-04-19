@@ -30,6 +30,9 @@ public partial class settings : ContentPage
         border3.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
         border4.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
         border5.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
+
+        sett2.IsVisible = false;
+        border3.IsVisible = false;
     }
 
     protected async override void OnAppearing()
@@ -99,10 +102,6 @@ public partial class settings : ContentPage
         Navigation.PushAsync(new web("https://ru.wikipedia.org"));
     }
 
-    private void cosmob_Clicked(object sender, EventArgs e)
-    {
-        Navigation.PushAsync(new web("https://dzen.ru/off_kosmo?tab=longs"));
-    }
 
     private void video_Toggled(object sender, ToggledEventArgs e)
     {

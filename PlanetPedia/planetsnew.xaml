@@ -203,6 +203,21 @@
                                 </Image.GestureRecognizers>
                             </Image>
                         </Frame>
+                        <!-- Корабль Орион-->
+                        <Frame BackgroundColor="Transparent"
+                           Padding="0"
+                           BorderColor="Transparent"
+                           CornerRadius="25"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           WidthRequest="20"
+                           HeightRequest="20"
+                           TranslationX="145">
+                            <Image Source="orion.png"
+                                    Aspect="AspectFit"
+                                    Rotation="30">
+                            </Image>
+                        </Frame>
                     </Grid>
 
                 </VerticalStackLayout>
@@ -283,6 +298,18 @@
 
                 </VerticalStackLayout>
 
+                <!-- Рандомный пояс астероидов -->
+                <Label 
+                    Text="Пояс астероидов"
+                    HorizontalTextAlignment="Center"
+                    FontAttributes="Bold"
+                    FontSize="22"
+                    TextColor="White"
+                    Opacity="0.7"/>
+                <FlexLayout x:Name="mainpois" Direction="Row" JustifyContent="SpaceAround" Wrap="Wrap" Margin="0,40">
+                    
+                </FlexLayout>
+                
                 <!-- Юпитер и спутники -->
                 <VerticalStackLayout Spacing="25">
                     <Label Text="Юпитер"
@@ -679,6 +706,17 @@
                         </Frame>
                     </Grid>
 
+                    <Label 
+                        Text="Пояс Койпера"
+                        HorizontalTextAlignment="Center"
+                        FontAttributes="Bold"
+                        FontSize="22"
+                        TextColor="White"
+                        Opacity="0.7"/>
+                    <FlexLayout x:Name="koiper" Direction="Row" JustifyContent="SpaceAround" Wrap="Wrap" Margin="0,40">
+
+                    </FlexLayout>
+
                 </VerticalStackLayout>
                 <Label 
                     Text="Пространство"
@@ -724,6 +762,38 @@
                         BackgroundColor="White"/>
                 </Grid>
 
+                <Label 
+                    Text="Галерея"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    FontAttributes="Bold"
+                    FontSize="24"
+                    Margin="0,70,0,0"/>
+                <Image 
+                    Source="galleryico.png"
+                    Margin="0,-40,0,0"
+                    HeightRequest="150">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="gal_Tapped" />
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <Label 
+                    Text="Коллекция карт"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    FontAttributes="Bold"
+                    FontSize="24"
+                    Margin="0,70,0,0"/>
+                <Image 
+                    Source="achivements.png"
+                    Margin="0,-40,0,0"
+                    HeightRequest="150">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="coll_Tapped" />
+                    </Image.GestureRecognizers>
+                </Image>
+
                 <VerticalStackLayout Margin="70,1500,0,0" HorizontalOptions="Start">
                     <Image 
                         Source="tg.png"
@@ -733,7 +803,7 @@
                         </Image.GestureRecognizers>
                     </Image>
                     <Label 
-                        Text="@tezoria8"
+                        Text="ТГ приложения"
                         TextColor="White"
                         HorizontalOptions="Center"
                         FontAttributes="Bold"
@@ -772,8 +842,8 @@
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="50,2500,0,0">
                     <Image 
-                        Source="asteroid.png"
-                        HeightRequest="50"/>
+                        Source="asteroid1i.png"
+                        HeightRequest="80"/>
                     <Label 
                         Text="?"
                         VerticalOptions="Center"
@@ -793,11 +863,16 @@
                     HorizontalOptions="End"
                     Margin="0,3000,110,0"/>
                 <Image 
-                    Source="proximab.png"
-                    Opacity="0.03"
+                    x:Name="tresimage"
+                    Source="tres2b.png"
+                    Opacity="0.07"
                     HeightRequest="80"
                     HorizontalOptions="Start"
-                    Margin="110,2700,0,0"/>
+                    Margin="110,2700,0,0">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tresclick" Tapped="tresclick_Tapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
                 <Image 
                     Source="ton618.png"
                     Opacity="0.5"

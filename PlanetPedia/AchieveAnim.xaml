@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlanetPedia.AchieveAnim"
+             Title="AchieveAnim">
+    <Grid>
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer x:Name="main" Tapped="main_Tapped"/>
+        </Grid.GestureRecognizers>
+        <Image Source="cosmos.png"
+               Opacity="0.9"
+               Aspect="AspectFill"/>
+        <ScrollView x:Name="scroll" IsEnabled="False">
+            <VerticalStackLayout>
+                <Label 
+                    x:Name="ultratitle"
+                    Text="Достижение получено!"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalTextAlignment="Center"
+                    Margin="10,30,10,10" />
+                <Label 
+                    x:Name="title"
+                    Text="?"
+                    Opacity="0"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalTextAlignment="Center"
+                    Margin="10,10,10,0"/>
+                <Image 
+                    x:Name="img"
+                    Source="animecard.png"
+                    WidthRequest="150"
+                    Rotation="-10"
+                    RotationY="181"
+                    Margin="5,50,5,0"/>
+
+                <Label 
+                    x:Name="subtitle2"
+                    Text="Способ получения"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    Margin="25,50,0,0"
+                    Opacity="0"/>
+                <Border x:Name="cont2" Stroke="#aaaaaa" Margin="20,5,20,20" Opacity="0">
+                    <VerticalStackLayout>
+                        <Label 
+                            x:Name="condition"
+                            Text="---"
+                            Margin="5"
+                            FontAttributes="Italic"
+                            TextColor="White"
+                            FontSize="22"
+                            HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

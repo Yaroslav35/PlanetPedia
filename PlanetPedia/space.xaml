@@ -17,6 +17,7 @@
             FontAttributes="Bold"
             Margin="12,5"/>
                 <Border x:Name="bor1" Stroke="Black" BackgroundColor="#aaaaaa" Margin="10,5">
+                    <VerticalStackLayout>
                     <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="10">
                         <Button 
                     x:Name="levelico"
@@ -49,6 +50,28 @@
                         Margin="10,2"/>
                         </VerticalStackLayout>
                     </Grid>
+                    <HorizontalStackLayout x:Name="maxlevel">
+                        <Button 
+                            x:Name="maxlevelico"
+                            Text="100"
+                            IsEnabled="False"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            WidthRequest="60"
+                            HeightRequest="60"
+                            BorderWidth="1"
+                            BorderColor="Black"
+                            CornerRadius="30"
+                            HorizontalOptions="Start"
+                            Margin="20,5,0,5"/>
+                            <Label 
+                                Text="Уровень 100"
+                                VerticalTextAlignment="Center"
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                Margin="10,0,0,0"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
                 </Border>
                 <FlexLayout x:Name="content" Direction="Row" AlignContent="Center" AlignItems="Center" Wrap="Wrap" JustifyContent="Center">
                     <Border x:Name="bor2" Stroke="Black" BackgroundColor="#aaaaaa" HeightRequest="330" WidthRequest="330" Margin="10">
@@ -111,7 +134,7 @@
                         Clicked="exoplanets_Clicked"/>
                         </VerticalStackLayout>
                     </Border>
-                    <Border x:Name="bor4" Stroke="Black" BackgroundColor="#aaaaaa" HeightRequest="330" WidthRequest="330" Margin="10">
+                    <Border x:Name="bor4" Stroke="Black" BackgroundColor="#aaaaaa" HeightRequest="330" WidthRequest="330" Margin="10" IsVisible="False">
                         <VerticalStackLayout>
                             <Label 
                         Text="Космо-карты"
@@ -172,11 +195,12 @@
                         TextColor="Black"
                         HorizontalTextAlignment="Center"
                         FontAttributes="Italic"
-                        Margin="0,20,0,0"/>
+                        Margin="0,20,0,35"/>
                             <Label 
                         x:Name="strikel"
                         Text="Страйк: 0"
                         HorizontalTextAlignment="Center"
+                        IsVisible="False"
                         Margin="0,5,0,0"/>
                             <Button 
                         x:Name="bonus"
@@ -210,13 +234,44 @@
                                 Margin="0,20,0,0"/>
                             <Button 
                                 x:Name="bookb"
+                                IsEnabled="False"
+                                Text="Временно недоступно!"
+                                TextColor="Black"
+                                BorderColor="Black"
+                                BorderWidth="2"
+                                Margin="10,20,10,0"
+                                WidthRequest="200"
+                                Clicked="book_Clicked"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border x:Name="bor7" Stroke="Black" BackgroundColor="#aaaaaa" HeightRequest="350" WidthRequest="330" Margin="10">
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Тестирования"
+                                TextColor="Black"
+                                HorizontalTextAlignment="Center"
+                                FontSize="24"
+                                Margin="0,10,0,0"/>
+                            <Image 
+                                Source="testico.png"
+                                HeightRequest="150"
+                                WidthRequest="150"
+                                Margin="0,20,0,0" />
+                            <Label 
+                                Text="Тестирование со случайными вопросами"
+                                TextColor="Black"
+                                HorizontalTextAlignment="Center"
+                                FontAttributes="Italic"
+                                Margin="0,20,0,0"/>
+                            <Button 
+                                x:Name="testb"
                                 Text="Исследовать"
                                 TextColor="White"
                                 BorderColor="Black"
                                 BorderWidth="2"
-                                Margin="10,20,10,0"
-                                WidthRequest="150"
-                                Clicked="book_Clicked"/>
+                                Margin="10,40,10,0"
+                                WidthRequest="200"
+                                Clicked="testb_Clicked"/>
                         </VerticalStackLayout>
                     </Border>
                 </FlexLayout>

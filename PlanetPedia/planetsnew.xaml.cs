@@ -6,9 +6,68 @@ public partial class planetsnew : ContentPage
     bool run2 = false;
     bool run3 = false;
     string empty = "sunmoons.txt";
+    List<Image> asteroids = new List<Image>();
     public planetsnew()
 	{
 		InitializeComponent();
+        Preferences.Set("allow_achievement", true);
+
+        //рандомна€ генераци€ по€сов астероидов
+        Random rand = new Random();
+        bool haspsicea = false;
+        bool haspluto = false;
+        int maxast = 10;
+        if (mainpois.Width < 500) maxast = 7;
+        for(int i = 0; i <= rand.Next(7,maxast + 1); i++)
+        {
+            int astmode = rand.Next(1,4);
+            Image ast = new Image();
+            ast.HeightRequest = 30;
+            ast.Margin = new Thickness(5,rand.Next(-20,21),5,5);
+            ast.BindingContext = "asteroid";
+            if (astmode == 1) ast.Source = "asteroid1.png";
+            else if (astmode == 2) ast.Source = "asteroid2.png";
+            else ast.Source = "asteroid3.png";
+            mainpois.Children.Add(ast);
+            asteroids.Add(ast);
+
+            if (rand.Next(1, 101) == 1 && !haspsicea)
+            {
+                ast.Source = "psicea.png";
+                ast.BindingContext = "psicea";
+                haspsicea = true;
+                
+                TapGestureRecognizer tapGestureRecognizer = new TapGestureRecognizer();
+                ast.GestureRecognizers.Add(tapGestureRecognizer);
+                tapGestureRecognizer.Tapped += TapGestureRecognizer_Tapped;
+            }
+        }
+        for (int i = 0; i <= rand.Next(7, maxast + 1); i++)
+        {
+            int astmode = rand.Next(1, 4);
+            Image ast = new Image();
+            ast.HeightRequest = 30;
+            ast.Margin = new Thickness(5, rand.Next(-20, 21), 5, 5);
+            ast.BindingContext = "asteroid";
+            if (astmode == 1) ast.Source = "asteroid1.png";
+            else if (astmode == 2) ast.Source = "asteroid2.png";
+            else ast.Source = "asteroid3.png";
+            koiper.Children.Add(ast);
+            asteroids.Add(ast);
+
+            if (rand.Next(1, 101) == 1 && !haspluto)
+            {
+                ast.Source = "plutoreal.png";
+                ast.HeightRequest = 70;
+                ast.BindingContext = "pluto";
+                haspluto = true;
+
+                TapGestureRecognizer tapGestureRecognizer = new TapGestureRecognizer();
+                ast.GestureRecognizers.Add(tapGestureRecognizer);
+                tapGestureRecognizer.Tapped += TapGestureRecognizer_Tapped;
+            }
+        }
+
         astro.Rotation = 0;
         spacei.Rotation = 0;
         settingsb.Rotation = 0;
@@ -18,6 +77,12 @@ public partial class planetsnew : ContentPage
         LateUpdate();
         Rot();
 	}
+
+    private void TapGestureRecognizer_Tapped(object? sender, TappedEventArgs e)
+    {
+        if ((sender as Image).BindingContext == "psicea") Navigation.PushAsync(new card("psicea.txt", "sunmoons.txt", true, 0));
+        if ((sender as Image).BindingContext == "pluto") Navigation.PushAsync(new card("pluto.txt", "sunmoons.txt", true, 0));
+    }
 
     private async void permission()
     {
@@ -180,7 +245,18 @@ public partial class planetsnew : ContentPage
 
     private void tg_Tapped(object sender, EventArgs e)
     {
-        Navigation.PushAsync(new web("https://t.me/tezoria8"));
+        if (!Preferences.Get("support", false)) Preferences.Set("support", true);
+        Navigation.PushAsync(new web("https://t.me/planetpediaTezor"));
+    }
+
+    private void coll_Tapped(object sender, EventArgs e)
+    {
+        Navigation.PushModalAsync(new collect());
+    }
+
+    private void gal_Tapped(object sender, EventArgs e)
+    {
+        Navigation.PushModalAsync(new web("maingallery.html", true));
     }
 
     private async void Update()
@@ -193,11 +269,13 @@ public partial class planetsnew : ContentPage
             spacei.Rotation += 0.5;
             camerab.Rotation += 1;
             settingsb.Rotation += 1;
+            foreach (Image img in asteroids) img.Rotation += 1;
 
             if (Math.Round(scrollview.ScrollY / 100, 1) <= 6) scroll.Opacity = 0;
             else scroll.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1);
 
             scroll.Text = $"–ассто€ние: {Math.Round(scrollview.ScrollY / 100, 1)} ед";
+            if (!Preferences.Get("deep", false) && Math.Round(scrollview.ScrollY / 100, 1) >= 300) Preferences.Set("deep", true);
         }
     }
 
@@ -258,5 +336,11 @@ public partial class planetsnew : ContentPage
     private void ton_Clicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new card("ton618.txt", "sunmoons.txt", true, 0));
+    }
+
+    private void tresclick_Tapped(object sender, TappedEventArgs e)
+    {
+        tresimage.Opacity = 1;
+        if (!Preferences.Get("tres", false)) Preferences.Set("tres", true);
     }
 }
