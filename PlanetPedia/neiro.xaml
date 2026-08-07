@@ -5,8 +5,8 @@
              Title="">
     <Grid>
         <Image 
-            Source="background.png"
-            Opacity="0.5"
+            Source="cosmos.png"
+            Opacity="0.9"
             Aspect="AspectFill"/>
         <ScrollView>
             <VerticalStackLayout>
@@ -90,7 +90,7 @@
             HeightRequest="100"
             VerticalOptions="Start"
             BackgroundColor="Transparent"
-            TextColor="{AppThemeBinding Light=#444444, Dark=#dddddd}"
+            TextColor="White"
             FontSize="24"
             FontAttributes="Bold"
             Margin="0,-32,0,0"

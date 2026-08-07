@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.6/viewer.min.js"></script>
+    <style>
+        body {
+            background-image: url("cosmos.png");
+            opacity: 0.8;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            margin: 10px;
+            flex-wrap: wrap;
+        }
+
+            header h1 {
+                font-size: 64px;
+                color: white;
+                font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                text-shadow: 3px 3px 1px #aaaaaa;
+                margin: 55px 0 10px 10px;
+            }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+            .gallery div {
+                background: rgba(100, 100, 100, 0.7);
+                margin: 15px;
+                border-radius: 10px;
+                overflow: hidden;
+                width: calc(33.333% - 30px);
+                min-width: 280px;
+                max-width: 450px;
+                display: flex;
+                flex-direction: column;
+                transition: transform 0.3s ease;
+                backdrop-filter: blur(5px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+                .gallery div:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                }
+
+            .gallery .image-container {
+                width: 100%;
+                background: rgba(0, 0, 0, 0.3);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 15px 0;
+                min-height: 250px;
+            }
+
+            .gallery img {
+                max-width: 90%;
+                height: auto;
+                max-height: 280px;
+                width: auto;
+                transition: transform 0.4s ease;
+                display: block;
+                object-fit: contain;
+                cursor: pointer;
+                border-radius: 5px;
+            }
+
+                .gallery img:hover {
+                    transform: scale(1.05);
+                }
+
+            .gallery div p {
+                font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                font-size: 18px;
+                color: white;
+                margin: 12px 15px;
+                text-align: center;
+                line-height: 1.4;
+                font-weight: 500;
+                text-shadow: 1px 1px 2px black;
+            }
+
+        @media (max-width: 1024px) {
+            .gallery div {
+                width: calc(50% - 30px);
+            }
+
+            .gallery .image-container {
+                min-height: 230px;
+            }
+
+            .gallery img {
+                max-height: 250px;
+            }
+
+            header h1 {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+            }
+
+                header h1 {
+                    font-size: 36px;
+                    margin: 20px 0;
+                }
+
+                header img {
+                    height: 100px;
+                    width: auto;
+                }
+
+            .gallery {
+                padding: 10px;
+            }
+
+                .gallery div {
+                    width: calc(100% - 20px);
+                    min-width: auto;
+                    margin: 10px;
+                    max-width: 500px;
+                }
+
+                .gallery .image-container {
+                    padding: 15px 0;
+                    min-height: 200px;
+                }
+
+                .gallery img {
+                    max-height: 220px;
+                    max-width: 95%;
+                }
+
+                .gallery div p {
+                    font-size: 16px;
+                    margin: 10px 12px;
+                }
+        }
+
+        @media (max-width: 480px) {
+            .gallery .image-container {
+                min-height: 180px;
+            }
+
+            .gallery img {
+                max-height: 180px;
+            }
+
+            .gallery div p {
+                font-size: 14px;
+                margin: 8px 10px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            header img {
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 768px) and (orientation: landscape) {
+            .gallery div {
+                width: calc(50% - 20px);
+            }
+
+            .gallery img {
+                max-height: 160px;
+            }
+
+            .gallery .image-container {
+                min-height: 160px;
+            }
+        }
+
+        .viewer-container {
+            background-color: rgba(0, 0, 0, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .viewer-canvas img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain !important;
+        }
+
+        .viewer-toolbar {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-radius: 30px !important;
+            padding: 5px !important;
+            backdrop-filter: blur(5px);
+        }
+
+        .viewer-button {
+            background-color: rgba(255, 255, 255, 0.2) !important;
+            border-radius: 50% !important;
+            margin: 0 3px !important;
+        }
+
+            .viewer-button:hover {
+                background-color: rgba(255, 255, 255, 0.4) !important;
+            }
+
+        .viewer-navbar {
+            background: rgba(0, 0, 0, 0.5) !important;
+            backdrop-filter: blur(5px);
+        }
+
+        .viewer-title {
+            font-family: 'Gill Sans', sans-serif !important;
+            font-size: 16px !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+            backdrop-filter: blur(5px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(100, 100, 100, 0.3);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: rgba(255, 255, 255, 0.5);
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="ico.png" height="200" alt="logo" />
+        <h1><strong>Титан</strong></h1>
+    </header>
+
+    <section class="gallery">
+        <div>
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Titan_in_true_color_by_Kevin_M._Gill.jpg" alt="" />
+            </div>
+            <p>Титан в естественных цветах</p>
+        </div>
+
+        <div>
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Titan_%28Mond%29_%288621291%29.jpg" alt="������ � ������� �����" />
+            </div>
+            <p>Серый Титан без атмосферы</p>
+        </div>
+
+        <div>
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/PIA10008_Seas_and_Lakes_on_Titan.jpg/1280px-PIA10008_Seas_and_Lakes_on_Titan.jpg" alt="�������� ������" />
+            </div>
+            <p>Метановые моря на Титане</p>
+        </div>
+    </section>
+
+    <script>
+        function isMobileDevice() {
+            return window.innerWidth <= 768 ||
+                'ontouchstart' in window ||
+                navigator.maxTouchPoints > 0;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const isMobile = isMobileDevice();
+            const gallery = document.querySelector('.gallery');
+
+            const images = [];
+            document.querySelectorAll('.gallery img').forEach(img => {
+                images.push({
+                    src: img.src,
+                    alt: img.alt || '����������� ������',
+                    title: img.closest('div').nextElementSibling ?
+                        img.closest('div').nextElementSibling.textContent :
+                        '������'
+                });
+            });
+
+            const viewerOptions = {
+                inline: false,
+                button: true,
+                navbar: !isMobile,
+                title: true,
+                toolbar: true,
+                tooltip: !isMobile,
+                movable: true,
+                zoomable: true,
+                rotatable: !isMobile,
+                scalable: !isMobile,
+                transition: true,
+                fullscreen: true,
+                keyboard: !isMobile,
+                interval: 3000,
+                minZoomRatio: isMobile ? 0.5 : 0.1,
+                maxZoomRatio: isMobile ? 3 : 5,
+                touch: true,
+                swipe: true,
+
+                toolbar: isMobile ? {
+                    zoomIn: 1,
+                    zoomOut: 1,
+                    oneToOne: 1,
+                    reset: 1,
+                    prev: 1,
+                    next: 1,
+                    play: 0,
+                    rotateLeft: 0,
+                    rotateRight: 0,
+                    flipHorizontal: 0,
+                    flipVertical: 0,
+                } : {
+                    zoomIn: 4,
+                    zoomOut: 4,
+                    oneToOne: 4,
+                    reset: 4,
+                    prev: 4,
+                    play: 1,
+                    next: 4,
+                    rotateLeft: 4,
+                    rotateRight: 4,
+                    flipHorizontal: 1,
+                    flipVertical: 1,
+                },
+
+                title: function (image, imageData) {
+                    const imgElement = image;
+                    const parentDiv = imgElement.closest('div');
+                    if (parentDiv) {
+                        const caption = parentDiv.nextElementSibling;
+                        return caption ? caption.textContent : '������';
+                    }
+                    return '������';
+                },
+
+                ready() {
+                    console.log('Viewer ����� � ������');
+
+                    if (isMobile) {
+                        const viewer = this;
+                        let touchStartX = 0;
+                        let touchEndX = 0;
+
+                        document.addEventListener('touchstart', (e) => {
+                            touchStartX = e.changedTouches[0].screenX;
+                        }, false);
+
+                        document.addEventListener('touchend', (e) => {
+                            touchEndX = e.changedTouches[0].screenX;
+                            handleSwipe();
+                        }, false);
+
+                        function handleSwipe() {
+                            const swipeThreshold = 50;
+                            if (touchEndX < touchStartX - swipeThreshold) {
+                                viewer.next();
+                            }
+                            if (touchEndX > touchStartX + swipeThreshold) {
+                                viewer.prev();
+                            }
+                        }
+                    }
+                },
+
+                viewed(event) {
+                    const index = event.detail.index;
+                    const total = images.length;
+                    console.log(`�������� ${index + 1} �� ${total}`);
+                },
+
+                zoom(event) {
+                    if (isMobile && event.detail.ratio > 2) {
+                        //
+                    }
+                }
+            };
+
+            const viewer = new Viewer(gallery, viewerOptions);
+
+            document.querySelectorAll('.gallery img').forEach((img, index) => {
+                img.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    if (viewer && viewer.isShown) {
+                        viewer.hide();
+                    }
+
+                    setTimeout(() => {
+                        viewer.view(index);
+                    }, 100);
+                });
+            });
+
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    const newIsMobile = isMobileDevice();
+
+                    if (newIsMobile) {
+                        document.body.style.overflow = 'auto';
+                    }
+
+                    if (viewer && viewer.isShown) {
+                        viewer.update();
+                    }
+                }, 250);
+            });
+
+            document.addEventListener('viewer-show', function () {
+                if (isMobile) {
+                    document.body.style.overflow = 'hidden';
+                }
+
+                document.body.classList.add('viewer-open');
+            });
+
+            document.addEventListener('viewer-hide', function () {
+                document.body.style.overflow = '';
+                document.body.classList.remove('viewer-open');
+            });
+
+            document.querySelectorAll('.gallery img').forEach(img => {
+                img.addEventListener('error', function () {
+                    console.error('������ �������� �����������:', this.src);
+                    this.src = 'https://via.placeholder.com/400x300?text=Image+Not+Available';
+                });
+            });
+
+            function preloadImages() {
+                images.forEach(image => {
+                    const img = new Image();
+                    img.src = image.src;
+                });
+            }
+
+            setTimeout(preloadImages, 1000);
+        });
+
+        window.addEventListener('load', function () {
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        });
+    </script>
+</body>
+</html>

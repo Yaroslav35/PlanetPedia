@@ -5,18 +5,20 @@
              Title="Оффлайн загрузка">
     <Grid>
         <Image 
-            Source="background.png"
-            Opacity="0.5"
-            Aspect="AspectFill"/>
+            Source="cosmos.png"
+           Opacity="0.9"
+           Aspect="AspectFill"/>
         <ScrollView>
             <VerticalStackLayout>
                 <Label 
             Text="Тут хранятся загруженные видео"
+                    TextColor="White"
             FontSize="18"
             FontAttributes="Bold"
             Margin="20,20,0,0"/>
                 <Label 
             Text="Планеты"
+                    TextColor="White"
             FontSize="24"
             FontAttributes="Bold"
             Margin="20,20,0,0"/>
@@ -25,6 +27,7 @@
                 x:Name="sun"/>
                     <Label 
                 Text="Солнце (116 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -32,6 +35,7 @@
                 x:Name="mercury"/>
                     <Label 
                 Text="Меркурий (89 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -39,6 +43,7 @@
                 x:Name="venus"/>
                     <Label 
                 Text="Венера (120 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -46,6 +51,7 @@
                 x:Name="earth"/>
                     <Label 
                 Text="Земля (90 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -53,6 +59,7 @@
                 x:Name="mars"/>
                     <Label 
                 Text="Марс (112 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -60,6 +67,7 @@
                 x:Name="jupiter"/>
                     <Label 
                 Text="Юпитер (94 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -67,6 +75,7 @@
                 x:Name="saturn"/>
                     <Label 
                 Text="Сатурн (208 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -74,6 +83,7 @@
                 x:Name="uranus"/>
                     <Label 
                 Text="Уран (75 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -81,11 +91,13 @@
                 x:Name="neptune"/>
                     <Label 
                 Text="Нептун (58 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
 
                 <Label 
             Text="Спутники"
+                    TextColor="White"
             FontSize="24"
             FontAttributes="Bold"
             Margin="20,20,0,0"/>
@@ -94,6 +106,7 @@
                 x:Name="moon"/>
                     <Label 
                 Text="Луна (30 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -101,6 +114,7 @@
         x:Name="fobos"/>
                     <Label 
         Text="Фобос и Деймос (45 Mb)"
+                        TextColor="White"
         VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -108,6 +122,7 @@
                 x:Name="io"/>
                     <Label 
                 Text="Галилеевы спутники (106 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -115,6 +130,7 @@
                 x:Name="titan"/>
                     <Label 
                 Text="Спутники Сатурна (121 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -122,6 +138,7 @@
                 x:Name="titania"/>
                     <Label 
                 Text="Спутники Урана (65 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
                 <HorizontalStackLayout Margin="20,0,0,0">
@@ -129,6 +146,7 @@
                 x:Name="tritone"/>
                     <Label 
                 Text="Тритон (20 Mb)"
+                        TextColor="White"
                 VerticalTextAlignment="Center"/>
                 </HorizontalStackLayout>
 

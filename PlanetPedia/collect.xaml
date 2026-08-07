@@ -216,6 +216,51 @@
                             HorizontalTextAlignment="Center"
                             Margin="10,15,0,0"/>
                     </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="level20coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level20" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level20_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level20text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="level30coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level30" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level30_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level30text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="level40coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level40" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level40_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level40text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
                     <VerticalStackLayout x:Name="level50coun" Margin="30,0,30,20" WidthRequest="250">
                         <Image x:Name="level50" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
                             <Image.GestureRecognizers>
@@ -224,6 +269,66 @@
                         </Image>
                         <Label 
                             x:Name="level50text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="level60coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level60" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level60_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level60text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="level70coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level70" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level70_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level70text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="level80coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level80" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level80_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level80text"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="level90coun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="level90" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="level90_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="level90text"
                             Text="???"
                             TextColor="White"
                             FontAttributes="Bold"
@@ -325,6 +430,62 @@
                         </Image>
                         <Label 
                             x:Name="supporttext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                </FlexLayout>
+
+                <Label 
+                    x:Name="easters"
+                    Text="Неизвестность"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    FontSize="20"
+                    Margin="0,70,0,0"/>
+                <FlexLayout Direction="Row" AlignContent="Center" AlignItems="Center" Wrap="Wrap" JustifyContent="Center" Margin="20,50">
+                    <VerticalStackLayout x:Name="sunpowercoun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="sunpower" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0" IsAnimationPlaying="True">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="sunpower_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="sunpowertext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="asterscoun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="asters" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0" IsAnimationPlaying="True">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="asters_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="asterstext"
+                            Text="???"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Margin="10,15,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="solarcoun" Margin="30,0,30,20" WidthRequest="250">
+                        <Image x:Name="solar" Source="questionanime.jpeg" HeightRequest="150" Rotation="-10" RotationY="0" IsAnimationPlaying="True">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="solar_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            x:Name="solartext"
                             Text="???"
                             TextColor="White"
                             FontAttributes="Bold"

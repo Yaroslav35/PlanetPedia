@@ -3,32 +3,42 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PlanetPedia.download"
              Title="download">
-    <VerticalStackLayout VerticalOptions="Center">
-        <Label 
-            x:Name="status"
-            Text="Получаем доступ..."
-            HorizontalTextAlignment="Center"
-            FontSize="28"
-            FontAttributes="Bold"/>
+    <Grid>
         <Image 
-            Source="ico.png"
-            HeightRequest="300"
-            HorizontalOptions="Center"/>
-        <Label 
-            x:Name="task"
-            Text="Задача"
-            HorizontalTextAlignment="Center"
-            FontSize="20"/>
-        <Label 
-            x:Name="progres"
-            Text="Прогресс задачи"
-            FontSize="18"
-            HorizontalTextAlignment="Center"
-            Margin="0,10"/>
-        <Label 
-            Text="Внимание! Не закрывайте страницу. Она сама закроется по завершению!"
-            HorizontalTextAlignment="Center"
-            FontSize="16"
-            Margin="20,10"/>
-    </VerticalStackLayout>
+            Source="cosmos.png"
+           Opacity="0.9"
+           Aspect="AspectFill"/>
+        <VerticalStackLayout VerticalOptions="Center">
+            <Label 
+        x:Name="status"
+                TextColor="White"
+        Text="Получаем доступ..."
+        HorizontalTextAlignment="Center"
+        FontSize="28"
+        FontAttributes="Bold"/>
+            <Image 
+        Source="ico.png"
+        HeightRequest="300"
+        HorizontalOptions="Center"/>
+            <Label 
+        x:Name="task"
+        Text="Задача"
+                TextColor="White"
+        HorizontalTextAlignment="Center"
+        FontSize="20"/>
+            <Label 
+        x:Name="progres"
+        Text="Прогресс задачи"
+                TextColor="White"
+        FontSize="18"
+        HorizontalTextAlignment="Center"
+        Margin="0,10"/>
+            <Label 
+        Text="Внимание! Не закрывайте страницу. Она сама закроется по завершении!"
+                TextColor="White"
+        HorizontalTextAlignment="Center"
+        FontSize="16"
+        Margin="20,10"/>
+        </VerticalStackLayout>
+    </Grid>
 </ContentPage>

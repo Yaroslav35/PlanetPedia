@@ -28,6 +28,7 @@
                     Margin="10,0"/>
                 <Image 
                     x:Name="img"
+                    IsAnimationPlaying="True"
                     WidthRequest="200"
                     Margin="0,40,0,0"
                     Rotation="-10"

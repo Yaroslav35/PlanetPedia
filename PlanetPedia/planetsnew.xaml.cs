@@ -5,12 +5,19 @@ public partial class planetsnew : ContentPage
     bool run1 = false;
     bool run2 = false;
     bool run3 = false;
+    List<string> unique = new List<string>();
     string empty = "sunmoons.txt";
     List<Image> asteroids = new List<Image>();
+
+    List<string> asters = new List<string>() {"asteroid1.png", "asteroid2.png" , "asteroid3.png" , "asteroid4.png" , "asteroid5.png" };
     public planetsnew()
 	{
 		InitializeComponent();
         Preferences.Set("allow_achievement", true);
+
+#if ANDROID || IOS
+            Notificate();
+#endif
 
         //рандомная генерация поясов астероидов
         Random rand = new Random();
@@ -20,14 +27,11 @@ public partial class planetsnew : ContentPage
         if (mainpois.Width < 500) maxast = 7;
         for(int i = 0; i <= rand.Next(7,maxast + 1); i++)
         {
-            int astmode = rand.Next(1,4);
             Image ast = new Image();
             ast.HeightRequest = 30;
             ast.Margin = new Thickness(5,rand.Next(-20,21),5,5);
             ast.BindingContext = "asteroid";
-            if (astmode == 1) ast.Source = "asteroid1.png";
-            else if (astmode == 2) ast.Source = "asteroid2.png";
-            else ast.Source = "asteroid3.png";
+            ast.Source = asters[rand.Next(asters.Count)];
             mainpois.Children.Add(ast);
             asteroids.Add(ast);
 
@@ -44,14 +48,11 @@ public partial class planetsnew : ContentPage
         }
         for (int i = 0; i <= rand.Next(7, maxast + 1); i++)
         {
-            int astmode = rand.Next(1, 4);
             Image ast = new Image();
             ast.HeightRequest = 30;
             ast.Margin = new Thickness(5, rand.Next(-20, 21), 5, 5);
             ast.BindingContext = "asteroid";
-            if (astmode == 1) ast.Source = "asteroid1.png";
-            else if (astmode == 2) ast.Source = "asteroid2.png";
-            else ast.Source = "asteroid3.png";
+            ast.Source = asters[rand.Next(asters.Count)];
             koiper.Children.Add(ast);
             asteroids.Add(ast);
 
@@ -83,7 +84,84 @@ public partial class planetsnew : ContentPage
         if ((sender as Image).BindingContext == "psicea") Navigation.PushAsync(new card("psicea.txt", "sunmoons.txt", true, 0));
         if ((sender as Image).BindingContext == "pluto") Navigation.PushAsync(new card("pluto.txt", "sunmoons.txt", true, 0));
     }
+    private async void chestTapped(object sender, EventArgs e)
+    {
+        float tr = 0f;
+        if(!Preferences.Get("gotkey", false))
+        {
+            textanim();
+            for (int i = 1; i <= 5; i++)
+            {
+                chest.Margin = new Thickness(i, 0, 0, 0);
+                await Task.Delay(20);
+            }
+            for (int i = 5; i <= -5; i++)
+            {
+                chest.Margin = new Thickness(i, 0, 0, 0);
+                await Task.Delay(20);
+            }
+            for (int i = -5; i <= 0; i++)
+            {
+                chest.Margin = new Thickness(i, 0, 0, 0);
+                await Task.Delay(20);
+            }
 
+        }
+        else
+        {
+            chest.GestureRecognizers.Clear();
+            chest.Opacity = 1;
+            chest.Source = "supernova.png";
+            await Task.Delay(200);
+            chest.Opacity = 0.5;
+            chest.Source = "sunc.png";
+
+            //анимация освобождения
+            chesttitle.Text = "Ой!";
+            textanim();
+            await Task.Delay(1000);
+            for (int i = 0; i < 20; i++)
+            {
+                chest.Rotation += 1;
+                await Task.Delay(10);
+            }
+            for (int i = 0; i < 40; i++)
+            {
+                chest.Rotation -= 1;
+                await Task.Delay(10);
+            }
+            for (int i = 0; i < 20; i++)
+            {
+                chest.Rotation += 1;
+                await Task.Delay(10);
+            }
+            chesttitle.Text = "Где я?";
+            textanim();
+            await Task.Delay(1000);
+
+            //выдача ачивки
+            Preferences.Set("sunpower", true);
+        }
+
+    }
+    private async void textanim()
+    {
+        float tr = 0;
+        chesttitle.Opacity = 0;
+        while (tr <= 1f)
+        {
+            chesttitle.Opacity = tr;
+            tr += 0.1f;
+            await Task.Delay(20);
+        }
+        await Task.Delay(300);
+        while (tr >= 0f)
+        {
+            chesttitle.Opacity = tr;
+            tr -= 0.1f;
+            await Task.Delay(20);
+        }
+    }
     private async void permission()
     {
         var readExternalPermission = await CheckAndRequestPermission<Permissions.StorageRead>();
@@ -155,12 +233,34 @@ public partial class planetsnew : ContentPage
         Navigation.PushAsync(new card("voyager2.txt", "sunmoons.txt", true, 0));
     }
 
-    private void spaceb_Clicked(object sender, EventArgs e)
+    private async void spaceb_Clicked(object sender, EventArgs e)
     {
-        List<string> unique = new List<string>();
-        foreach (string test in Preferences.Get("tests", "").Split(";")) if (!unique.Contains(test)) unique.Add(test);
-        if (unique.Count > 0) unique.RemoveAt(0);
-        if (unique.Count >= 5) Navigation.PushAsync(new space());
+        if (unique.Count >= 5) await Navigation.PushAsync(new spacenew());
+        else
+        {
+            redtext();
+            for (int i = 1; i <= 5; i++)
+            {
+                spacei.Margin = new Thickness(i, 0, 0, 0);
+                await Task.Delay(20);
+            }
+            for (int i = 5; i <= -5; i++)
+            {
+                spacei.Margin = new Thickness(i, 0, 0, 0);
+                await Task.Delay(20);
+            }
+            for (int i = -5; i <= 0; i++)
+            {
+                spacei.Margin = new Thickness(i, 0, 0, 0);
+                await Task.Delay(20);
+            }
+        }
+    }
+    private async void redtext()
+    {
+        spacestate.TextColor = Colors.Coral;
+        await Task.Delay(300);
+        spacestate.TextColor = Colors.White;
     }
 
     private void moonb_Clicked(object sender, EventArgs e)
@@ -186,6 +286,11 @@ public partial class planetsnew : ContentPage
     private void callisto_Clicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new card("callisto.txt", empty, true, 0));
+    }
+
+    private void amalteab_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new card("amaltea.txt", empty, true, 0));
     }
 
     private void ganymedeb_Clicked(object sender, EventArgs e)
@@ -223,6 +328,16 @@ public partial class planetsnew : ContentPage
         Navigation.PushAsync(new card("yapet.txt", empty, true, 0));
     }
 
+    private void dioneb_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new card("dione.txt", empty, true, 0));
+    }
+
+    private void tephiab_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new card("tephia.txt", empty, true, 0));
+    }
+
     private void mirandab_Clicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new card("miranda.txt", empty, true, 0));
@@ -236,6 +351,16 @@ public partial class planetsnew : ContentPage
     private void oberonb_Clicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new card("oberon.txt", empty, true, 0));
+    }
+
+    private void arielb_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new card("ariel.txt", empty, true, 0));
+    }
+
+    private void umbrielb_Clicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new card("umbriel.txt", empty, true, 0));
     }
 
     private void tritoneb_Clicked(object sender, EventArgs e)
@@ -265,6 +390,10 @@ public partial class planetsnew : ContentPage
         while (run1)
         {
             await Task.Delay(100);
+
+            foreach (string test in Preferences.Get("tests", "").Split(";")) if (!unique.Contains(test)) unique.Add(test);
+            if (unique.Count > 0) unique.RemoveAt(0);
+
             astro.Rotation += 1;
             spacei.Rotation += 0.5;
             camerab.Rotation += 1;
@@ -274,15 +403,22 @@ public partial class planetsnew : ContentPage
             if (Math.Round(scrollview.ScrollY / 100, 1) <= 6) scroll.Opacity = 0;
             else scroll.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1);
 
-            scroll.Text = $"Расстояние: {Math.Round(scrollview.ScrollY / 100, 1)} ед";
+            scroll.Text = $"Расстояние: {Math.Round(scrollview.ScrollY / 100, 2)} ед";
             if (!Preferences.Get("deep", false) && Math.Round(scrollview.ScrollY / 100, 1) >= 300) Preferences.Set("deep", true);
+
+            if(unique.Count >= 5)
+            {
+                if (!Preferences.Get("dates", "").Contains(DateTime.Now.ToString("dd.MM.yyyy"))) spacestate.Text = "Доступен ежедневный бонус!";
+                else spacestate.Text = "";
+            }
+            else spacestate.Text = $"Осталось тестов до разблокировки: {5 - unique.Count}";
         }
     }
 
     private async void LateUpdate()
     {
         run2 = true;
-        string text = "1001010101110 Console.WriteLine('Вы лучшие :)'); 1011101";
+        string text = "1001010101110 Console.WriteLine('PlanetPedia'); 1011101";
         string current = "";
         while(run2)
         {
@@ -303,20 +439,24 @@ public partial class planetsnew : ContentPage
         run3 = true;
         while(run3)
         {
-            await Task.Delay(100);
+            double speed = Preferences.Get("rotate_speed", 1.0);
+            if (speed > 0)
+            {
+                await Task.Delay((int)(100 / speed));
 
-            earthbox.Rotation += 0.1f;
-            earth.Rotation -= 0.1f;
-            marsbox.Rotation += 0.1f;
-            mars.Rotation -= 0.1f;
-            jupiterbox.Rotation += 0.1f;
-            jupiter.Rotation -= 0.1f;
-            saturnbox.Rotation += 0.1f;
-            saturn.Rotation -= 0.1f;
-            uranusbox.Rotation += 0.1f;
-            uranus.Rotation -= 0.1f;
-            neptunebox.Rotation += 0.1f;
-            neptune.Rotation -= 0.1f;
+                earthbox.Rotation += 0.1f;
+                earth.Rotation -= 0.1f;
+                marsbox.Rotation += 0.1f;
+                mars.Rotation -= 0.1f;
+                jupiterbox.Rotation += 0.1f;
+                jupiter.Rotation -= 0.1f;
+                saturnbox.Rotation += 0.1f;
+                saturn.Rotation -= 0.1f;
+                uranusbox.Rotation += 0.1f;
+                uranus.Rotation -= 0.1f;
+                neptunebox.Rotation += 0.1f;
+                neptune.Rotation -= 0.1f;
+            }
         }
     }
 
@@ -342,5 +482,19 @@ public partial class planetsnew : ContentPage
     {
         tresimage.Opacity = 1;
         if (!Preferences.Get("tres", false)) Preferences.Set("tres", true);
+    }
+    private async void Notificate()
+    {
+        if (Preferences.Get("daily_notification", true))
+        {
+            // Отключаем уведомление
+            try { NotificationDateTime.CancelNotification(1); } catch { }
+            await NotificationDateTime.ScheduleNotification(
+                    new TimeSpan(12, 0, 0), // 12:00
+                    "Ежедневный бонус",
+                    "Не забудь про ежедневный бонус!",
+                    notificationId: 1
+                );
+        }
     }
 }

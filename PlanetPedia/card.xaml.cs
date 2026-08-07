@@ -20,7 +20,10 @@ public partial class card : ContentPage
 	bool filemode = false;
 	bool anim = false;
 	bool opened = false;
+    Border testsurl;
 	int id = 0;
+
+	Dictionary<Border, double> boxheights;
 
 	string imgsource = "";
 	bool isrun = false;
@@ -38,13 +41,42 @@ public partial class card : ContentPage
         {"jupiter.png","jupiter.html"},
         {"saturn.png","saturn.html"},
         {"uranus.png","uranus.html"},
-        {"neptune.png","neptune.html"}
+        {"neptune.png","neptune.html"},
+        {"moon.png", "moon.html"},
+        {"fobos.png", "fobos.html"},
+        {"deimos.png", "deimos.html"},
+        {"io.png", "io.html"},
+        {"europa.png", "europa.html"},
+        {"ganymede.png", "ganymede.html"},
+        {"callisto.png", "callisto.html"},
+        {"titan.png", "titan.html"},
+        {"mimas.png", "mimas.html"},
+        {"enceladus.png", "enceladus.html"},
+        {"reya.png", "reya.html"},
+        {"yapet.png", "yapet.html"},
+        {"titania.png", "titania.html"},
+        {"miranda.png", "miranda.html"},
+        {"oberon.png", "oberon.html"},
+        {"tritone.png", "tritone.html"}
     };
 
 	public card(string file_get, string file_moons_get, bool filemode_get, int id_get)
 	{
         InitializeComponent();
-        System.Text.EncodingProvider ppp = System.Text.CodePagesEncodingProvider.Instance;
+
+		boxheights = new Dictionary<Border, double>()
+		{
+			{propertybox, -1},
+            {aboutbox, -1},
+            {uniquebox, -1},
+            {moonsbox, -1},
+            {picbox, -1},
+            {vidbox, -1},
+            {box3d, -1},
+            {tests, -1},
+        };
+
+		System.Text.EncodingProvider ppp = System.Text.CodePagesEncodingProvider.Instance;
         Encoding.RegisterProvider(ppp);
         List<VisualElement> elements = new List<VisualElement>() { title, img, block1, block2, block3, block4, block5, block6, block7, block8};
         file = file_get;
@@ -52,19 +84,20 @@ public partial class card : ContentPage
 		anim = true;
 		filemode = filemode_get;
 		id = id_get;
+        testsurl = tests;
 
         foreach (VisualElement element in elements) element.Opacity = 0;
 
-        propertybox.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
-		aboutbox.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
-        uniquebox.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
-		moonsbox.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
-		picbox.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
-		vidbox.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
-		box3d.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
-		tests.BackgroundColor = Color.FromRgba(105, 108, 138, 0.3);
+        propertybox.BackgroundColor = Color.FromRgba(85, 85, 85, 0.2);
+        aboutbox.BackgroundColor = Color.FromRgba(85, 85, 85, 0.2);
+        uniquebox.BackgroundColor = Color.FromRgba(85, 85, 85, 0.2);
+        moonsbox.BackgroundColor = Color.FromRgba(85, 85, 85, 0.2);
+        picbox.BackgroundColor = Color.FromRgba(85, 85, 85, 0.2);
+        vidbox.BackgroundColor = Color.FromRgba(85, 85, 85, 0.2);
+        box3d.BackgroundColor = Color.FromRgba(85, 85, 85, 0.2);
+        tests.BackgroundColor = Color.FromRgba(85, 85, 85, 0.2);
 
-		if (filemode) read();
+        if (filemode) read();
 
 		update();
 	}
@@ -233,7 +266,7 @@ public partial class card : ContentPage
 			property.Text = prop;
 			property.FontSize = 18;
 			property.Margin = new Thickness(15, 7);
-			property.TextColor = Colors.Black;
+			property.TextColor = Colors.White;
 			propertylist.Children.Add(property);
 		}
 
@@ -244,7 +277,7 @@ public partial class card : ContentPage
             unique.Text = $"{j}. {fact}";
             unique.FontSize = 18;
             unique.Margin = new Thickness(15, 7);
-			unique.TextColor = Colors.Black;
+			unique.TextColor = Colors.White;
             uniquelist.Children.Add(unique);
 			j++;
         }
@@ -277,19 +310,20 @@ public partial class card : ContentPage
 			desc.HorizontalOptions = LayoutOptions.Center;
 			desc.FontAttributes = FontAttributes.Italic;
 			desc.FontSize = 12;
-			desc.TextColor = Colors.Black;
+			desc.TextColor = Colors.White;
 			desc.Margin = new Thickness(5,0);
 			vertical.Children.Add(desc);
 		}
 		if (tests[0] != "")
 		{
+            int testscount = 0;
 			foreach (string test in tests)
 			{
 				string[] els = test.Split(':');
 				Grid testbox = new Grid();
 				testbox.HeightRequest = 100;
 				testbox.Margin = new Thickness(10);
-				testbox.BackgroundColor = Microsoft.Maui.Graphics.Color.FromRgba(187, 187, 187, 100);
+				testbox.BackgroundColor = Microsoft.Maui.Graphics.Color.FromRgba(187, 187, 187, 25);
 				tests_stack.Add(testbox);
 
 				Image image = new Image();
@@ -301,7 +335,7 @@ public partial class card : ContentPage
 
 				Label name = new Label();
 				name.Text = els[1];
-				name.TextColor = Colors.Black;
+				name.TextColor = Colors.White;
 				name.VerticalOptions = LayoutOptions.Center;
 				name.HorizontalTextAlignment = TextAlignment.Start;
 				name.VerticalTextAlignment = TextAlignment.Center;
@@ -316,7 +350,22 @@ public partial class card : ContentPage
 				};
 				name.GestureRecognizers.Add(tap);
 				testbox.Add(name);
+
+                if(Preferences.Get("testscheck", true))
+                {
+                    if (Preferences.Get("tests", "").Contains(els[1]))
+                    {
+                        name.TextDecorations = TextDecorations.Strikethrough;
+                        testscount++;
+                    }
+                }
 			}
+
+            if (testscount == tests.Count)
+            {
+                boxheights[testsurl] = (80 + 30) * testscount + 15;
+                arr8_Tapped(null, null);
+            }
 		}
 
 		if (vid_enabled) web.Source = vid_url;
@@ -349,7 +398,7 @@ public partial class card : ContentPage
 			nomoons.FontSize = 18;
 			nomoons.FontAttributes = FontAttributes.Italic;
 			nomoons.Margin = new Thickness(15, 15, 0, 20);
-			nomoons.TextColor = Colors.Black;
+			nomoons.TextColor = Colors.White;
 			moonslist.Children.Add(nomoons);
 		}
 		for(int i = 0; i < datamoon.Count; i += 2)
@@ -359,7 +408,8 @@ public partial class card : ContentPage
 			moonslist.Children.Add(box);
 
 			BoxView bg = new BoxView();
-			bg.BackgroundColor = Microsoft.Maui.Graphics.Color.FromRgba(187,187,187,100);
+			//bg.BackgroundColor = Microsoft.Maui.Graphics.Color.FromRgba(187,187,187,100);
+			bg.BackgroundColor = Colors.Transparent;
 			bg.HeightRequest = 100;
 			bg.CornerRadius = 0;
 			bg.HorizontalOptions = LayoutOptions.Fill;
@@ -381,7 +431,7 @@ public partial class card : ContentPage
 			title.Text = datamoon[i];
 			title.FontSize = 20;
 			title.VerticalOptions = LayoutOptions.Center;
-			title.TextColor = Colors.Black;
+			title.TextColor = Colors.White;
 			title.FontAttributes = FontAttributes.Bold;
 			title.BackgroundColor = Microsoft.Maui.Graphics.Colors.Transparent;
             title.Clicked += Title_Clicked;
@@ -627,8 +677,13 @@ public partial class card : ContentPage
 			{"Миранда","miranda"},
 			{"Титания","titania"},
 			{"Оберон","oberon"},
-			{"Тритон","tritone"}
-		};
+			{"Тритон","tritone"},
+            {"Амальтея","amaltea"},
+            {"Тефия","tephia"},
+            {"Диона","dione"},
+            {"Ариэль","ariel"},
+            {"Умбриэль","umbriel"}
+        };
 		Navigation.PushAsync(new card(moons[(sender as Button).Text] + ".txt","sunmoons.txt", true, 0));
     }
 
@@ -663,53 +718,229 @@ public partial class card : ContentPage
         pad2.Margin = new Thickness(10, third.Width / 2, 10, 9);
     }
 
-	private void arr1_Tapped(object sender, EventArgs e)
+	private async void arr1_Tapped(object sender, EventArgs e)
 	{
+		if (boxheights[propertybox] == -1) boxheights[propertybox] = propertybox.Height;
 		arr1.Rotation *= -1;
-		if (arr1.Rotation < 0) propertybox.IsVisible = true;
-		else propertybox.IsVisible = false;
+
+		if (arr1.Rotation < 0)
+		{
+			propertybox.IsVisible = true;
+			propertybox.HeightRequest = 0;
+
+			while (propertybox.HeightRequest < boxheights[propertybox])
+			{
+				await Task.Delay(1);
+				propertybox.HeightRequest += 10;
+			}
+		}
+		else
+		{
+            propertybox.HeightRequest = boxheights[propertybox];
+
+			while (propertybox.HeightRequest > 0)
+			{
+                await Task.Delay(1);
+                propertybox.HeightRequest -= 10;
+            }
+            propertybox.IsVisible = false;
+        }
 	}
-    private void arr2_Tapped(object sender, EventArgs e)
+    private async void arr2_Tapped(object sender, EventArgs e)
     {
+        if (boxheights[aboutbox] == -1) boxheights[aboutbox] = aboutbox.Height;
         arr2.Rotation *= -1;
-        if (arr2.Rotation < 0) aboutbox.IsVisible = true;
-        else aboutbox.IsVisible = false;
+
+        if (arr2.Rotation < 0)
+        {
+            aboutbox.IsVisible = true;
+            aboutbox.HeightRequest = 0;
+
+            while (aboutbox.HeightRequest < boxheights[aboutbox])
+            {
+                await Task.Delay(1);
+                aboutbox.HeightRequest += 10;
+            }
+        }
+        else
+        {
+            aboutbox.HeightRequest = boxheights[aboutbox];
+
+            while (aboutbox.HeightRequest > 0)
+            {
+                await Task.Delay(1);
+                aboutbox.HeightRequest -= 10;
+            }
+            aboutbox.IsVisible = false;
+        }
     }
-    private void arr3_Tapped(object sender, EventArgs e)
+    private async void arr3_Tapped(object sender, EventArgs e)
     {
+        if (boxheights[uniquebox] == -1) boxheights[uniquebox] = uniquebox.Height;
         arr3.Rotation *= -1;
-        if (arr3.Rotation < 0) uniquebox.IsVisible = true;
-        else uniquebox.IsVisible = false;
+
+        if (arr3.Rotation < 0)
+        {
+            uniquebox.IsVisible = true;
+            uniquebox.HeightRequest = 0;
+
+            while (uniquebox.HeightRequest < boxheights[uniquebox])
+            {
+                await Task.Delay(1);
+                uniquebox.HeightRequest += 10;
+            }
+        }
+        else
+        {
+            uniquebox.HeightRequest = boxheights[uniquebox];
+
+            while (uniquebox.HeightRequest > 0)
+            {
+                await Task.Delay(1);
+                uniquebox.HeightRequest -= 10;
+            }
+            uniquebox.IsVisible = false;
+        }
     }
-    private void arr4_Tapped(object sender, EventArgs e)
+    private async void arr4_Tapped(object sender, EventArgs e)
     {
+        if (boxheights[moonsbox] == -1) boxheights[moonsbox] = moonsbox.Height;
         arr4.Rotation *= -1;
-        if (arr4.Rotation < 0) moonsbox.IsVisible = true;
-        else moonsbox.IsVisible = false;
+
+        if (arr4.Rotation < 0)
+        {
+            moonsbox.IsVisible = true;
+            moonsbox.HeightRequest = 0;
+
+            while (moonsbox.HeightRequest < boxheights[moonsbox])
+            {
+                await Task.Delay(1);
+                moonsbox.HeightRequest += 10;
+            }
+        }
+        else
+        {
+            moonsbox.HeightRequest = boxheights[moonsbox];
+
+            while (moonsbox.HeightRequest > 0)
+            {
+                await Task.Delay(1);
+                moonsbox.HeightRequest -= 10;
+            }
+            moonsbox.IsVisible = false;
+        }
     }
-    private void arr5_Tapped(object sender, EventArgs e)
+    private async void arr5_Tapped(object sender, EventArgs e)
     {
+        if (boxheights[picbox] == -1) boxheights[picbox] = picbox.Height;
         arr5.Rotation *= -1;
-        if (arr5.Rotation < 0) picbox.IsVisible = true;
-        else picbox.IsVisible = false;
+
+        if (arr5.Rotation < 0)
+        {
+            picbox.IsVisible = true;
+            picbox.HeightRequest = 0;
+
+            while (picbox.HeightRequest < boxheights[picbox])
+            {
+                await Task.Delay(1);
+                picbox.HeightRequest += 10;
+            }
+        }
+        else
+        {
+            picbox.HeightRequest = boxheights[picbox];
+
+            while (picbox.HeightRequest > 0)
+            {
+                await Task.Delay(1);
+                picbox.HeightRequest -= 10;
+            }
+            picbox.IsVisible = false;
+        }
     }
-    private void arr6_Tapped(object sender, EventArgs e)
+    private async void arr6_Tapped(object sender, EventArgs e)
     {
+        if (boxheights[vidbox] == -1) boxheights[vidbox] = vidbox.Height;
         arr6.Rotation *= -1;
-        if (arr6.Rotation < 0) vidbox.IsVisible = true;
-        else vidbox.IsVisible = false;
+
+        if (arr6.Rotation < 0)
+        {
+            vidbox.IsVisible = true;
+            vidbox.HeightRequest = 0;
+
+            while (vidbox.HeightRequest < boxheights[vidbox])
+            {
+                await Task.Delay(1);
+                vidbox.HeightRequest += 20;
+            }
+        }
+        else
+        {
+            vidbox.HeightRequest = boxheights[vidbox];
+
+            while (vidbox.HeightRequest > 0)
+            {
+                await Task.Delay(1);
+                vidbox.HeightRequest -= 20;
+            }
+            vidbox.IsVisible = false;
+        }
     }
-    private void arr7_Tapped(object sender, EventArgs e)
+    private async void arr7_Tapped(object sender, EventArgs e)
     {
+        if (boxheights[box3d] == -1) boxheights[box3d] = box3d.Height;
         arr7.Rotation *= -1;
-        if (arr7.Rotation < 0) box3d.IsVisible = true;
-        else box3d.IsVisible = false;
+
+        if (arr7.Rotation < 0)
+        {
+            box3d.IsVisible = true;
+            box3d.HeightRequest = 0;
+
+            while (box3d.HeightRequest < boxheights[box3d])
+            {
+                await Task.Delay(1);
+                box3d.HeightRequest += 20;
+            }
+        }
+        else
+        {
+            box3d.HeightRequest = boxheights[box3d];
+
+            while (box3d.HeightRequest > 0)
+            {
+                await Task.Delay(1);
+                box3d.HeightRequest -= 20;
+            }
+            box3d.IsVisible = false;
+        }
     }
-    private void arr8_Tapped(object sender, EventArgs e)
+    private async void arr8_Tapped(object? sender, EventArgs? e)
     {
+        if (boxheights[tests] == -1) boxheights[tests] = tests.Height;
         arr8.Rotation *= -1;
-        if (arr8.Rotation < 0) tests.IsVisible = true;
-        else tests.IsVisible = false;
+
+        if (arr8.Rotation < 0)
+        {
+            tests.IsVisible = true;
+            tests.HeightRequest = 0;
+
+            while (tests.HeightRequest < boxheights[tests])
+            {
+                await Task.Delay(1);
+                tests.HeightRequest += 10;
+            }
+        }
+        else
+        {
+            tests.HeightRequest = boxheights[tests];
+
+            while (tests.HeightRequest > 0)
+            {
+                await Task.Delay(1);
+                tests.HeightRequest -= 10;
+            }
+            tests.IsVisible = false;
+        }
     }
 
     private void web_SizeChanged(object sender, EventArgs e)

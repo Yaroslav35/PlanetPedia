@@ -420,6 +420,25 @@
                                 </Image.GestureRecognizers>
                             </Image>
                         </Frame>
+
+                        <!-- Доп Амальтея -->
+                        <Frame BackgroundColor="Transparent"
+                           Padding="0"
+                           BorderColor="Transparent"
+                           CornerRadius="20"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           WidthRequest="30"
+                           HeightRequest="30"
+                           TranslationX="-89.8"
+                           TranslationY="89.8">
+                            <Image Source="amaltea.png"
+                                Aspect="AspectFit">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="amalteab_Clicked"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </Frame>
                     </Grid>
 
                 </VerticalStackLayout>
@@ -553,6 +572,44 @@
                                 </Image.GestureRecognizers>
                             </Image>
                         </Frame>
+
+                        <!-- Доп Диона -->
+                        <Frame BackgroundColor="Transparent"
+                           Padding="0"
+                           BorderColor="Transparent"
+                           CornerRadius="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           WidthRequest="30"
+                           HeightRequest="30"
+                           TranslationX="99"
+                           TranslationY="99">
+                            <Image Source="dione.png"
+                                Aspect="AspectFit">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="dioneb_Clicked"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </Frame>
+
+                        <!-- Доп Тефия -->
+                        <Frame BackgroundColor="Transparent"
+                           Padding="0"
+                           BorderColor="Transparent"
+                           CornerRadius="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           WidthRequest="30"
+                           HeightRequest="30"
+                           TranslationX="-99"
+                           TranslationY="99">
+                            <Image Source="tephia.png"
+                                Aspect="AspectFit">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="tephiab_Clicked"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </Frame>
                     </Grid>
 
                 </VerticalStackLayout>
@@ -648,6 +705,44 @@
                                 </Image.GestureRecognizers>
                             </Image>
                         </Frame>
+
+                        <!-- Доп Ариэль -->
+                        <Frame BackgroundColor="Transparent"
+                           Padding="0"
+                           BorderColor="Transparent"
+                           CornerRadius="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           WidthRequest="27"
+                           HeightRequest="27"
+                           TranslationX="-120"
+                           TranslationY="0">
+                            <Image Source="ariel.png"
+                                Aspect="AspectFit">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="arielb_Clicked"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </Frame>
+
+                        <!-- Доп Умбриэль -->
+                        <Frame BackgroundColor="Transparent"
+                           Padding="0"
+                           BorderColor="Transparent"
+                           CornerRadius="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           WidthRequest="25"
+                           HeightRequest="25"
+                           TranslationX="120"
+                           TranslationY="0">
+                            <Image Source="umbriel.png"
+                                Aspect="AspectFit">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="umbrielb_Clicked"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                        </Frame>
                     </Grid>
 
                 </VerticalStackLayout>
@@ -725,8 +820,10 @@
                     FontAttributes="Bold"
                     FontSize="24"/>
                 <Label 
-                    Text="5 тестов для разблокировки"
+                    x:Name="spacestate"
+                    Text="Осталось тестов до разблокировки:"
                     FontSize="14"
+                    FontAttributes="Bold"
                     HorizontalOptions="Center"
                     TextColor="White"
                     Margin="10,-30,10,0"/>
@@ -856,12 +953,24 @@
                     Margin="0,3000,0,0"
                     Source="astronaut.png"
                     HeightRequest="30"/>
-                <Image 
-                    Source="chest.png"
-                    Opacity="0.1"
-                    HeightRequest="80"
-                    HorizontalOptions="End"
-                    Margin="0,3000,110,0"/>
+                <VerticalStackLayout Margin="0,3000,110,0" HorizontalOptions="End">
+                    <Image 
+                        x:Name="chest"
+                        Source="chest.png"
+                        Opacity="0.5"
+                        HeightRequest="80">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="chestTapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Label 
+                        x:Name="chesttitle"
+                        HorizontalTextAlignment="Center"
+                        Opacity="0"
+                        Text="Нужен ключ!"
+                        FontSize="18"/>
+                </VerticalStackLayout>
+                
                 <Image 
                     x:Name="tresimage"
                     Source="tres2b.png"

@@ -12,15 +12,17 @@ public partial class collect : ContentPage
 		{
 			suncont, mercurycont, venuscont, earthcont,
 			marscont, jupitercont, saturncont, uranuscont, neptunecont,
-			level10coun, level50coun, level100coun, scientistcoun,
-			explorercoun, deepcoun, trescoun, supportcoun, plutocont
+			level10coun, level20coun, level30coun, level40coun, level50coun, level60coun, level70coun, level80coun, level90coun, level100coun, scientistcoun,
+			explorercoun, deepcoun, trescoun, supportcoun, plutocont, sunpowercoun, asterscoun,
+            solarcoun
 		};
 		cards = new List<VisualElement>()
 		{
 			sun, mercury, venus, earth, mars,
 			jupiter, saturn, uranus, neptune,
-			level10, level50, level100, scientist,
-			explorer, deep, tres, support, pluto
+			level10, level20, level30, level40, level50, level60, level70, level80, level90, level100, scientist,
+			explorer, deep, tres, support, pluto, sunpower, asters,
+            solar
 		};
 		rotate();
 
@@ -53,7 +55,7 @@ public partial class collect : ContentPage
         List<string> exos = new List<string>()
         {
             "Kepler-22 b","Corot-7b","Tres-2b","Проксима Центавра b",
-            "HD 189733 A b","j1407 (Суперсатурн)","Gj 1214b"
+            "HD 189733 A b","J1407 b (Суперсатурн)","GJ 1214b"
         };
 		if (unique.Contains("Солнце") && unique.Contains("Солнце контрольный"))
 		{
@@ -124,31 +126,73 @@ public partial class collect : ContentPage
             level10text.Text = "Юные космонавты";
             exppoints++;
 		}
-		if (lvl >= 50)
+        if (lvl >= 20)
+        {
+            level20.Source = "level20anime.png";
+            level20text.Text = "Галактический меч";
+            exppoints++;
+        }
+        if (lvl >= 30)
+        {
+            level30.Source = "level30anime.png";
+            level30text.Text = "Техногород";
+            exppoints++;
+        }
+        if (lvl >= 40)
+        {
+            level40.Source = "level40anime.png";
+            level40text.Text = "Космический король";
+            exppoints++;
+        }
+        if (lvl >= 50)
 		{
 			level50.Source = "level50anime.jpeg";
             level50text.Text = "Космовоин";
             exppoints++;
         }
-		if (lvl >= 100)
+        if (lvl >= 60)
+        {
+            level60.Source = "level60anime.png";
+            level60text.Text = "Сфера Дайсона";
+            exppoints++;
+        }
+        if (lvl >= 70)
+        {
+            level70.Source = "level70anime.png";
+            level70text.Text = "Космополис";
+            exppoints++;
+        }
+        if (lvl >= 80)
+        {
+            level80.Source = "level80anime.png";
+            level80text.Text = "Космический корабль";
+            exppoints++;
+        }
+        if (lvl >= 90)
+        {
+            level90.Source = "level90anime.png";
+            level90text.Text = "Кольцевая";
+            exppoints++;
+        }
+        if (lvl >= 100)
 		{
 			level100.Source = "level100anime.jpeg";
             level100text.Text = "Цивилизация";
             exppoints++;
         }
-        if (unique.Except(objtest).Any())
+        if (objtest.All(unique.Contains))
         {
             scientist.Source = "scientistanime.jpeg";
             scientisttext.Text = "Учёный-исследователь";
             exppoints++;
         }
-        if (unique.Except(exos).Any())
+        if (exos.All(unique.Contains))
         {
             explorer.Source = "exploreranime.jpeg";
             explorertext.Text = "Путешественник";
             exppoints++;
         }
-        explorers.Text = $"Освоители космоса ({exppoints}/5)";
+        explorers.Text = $"Освоители космоса ({exppoints}/12)";
 		//тайны вселенной
 		int secpoints = 0;
 		if (Preferences.Get("deep", false))
@@ -170,6 +214,27 @@ public partial class collect : ContentPage
             secpoints++;
         }
         secrets.Text = $"Тайны Вселенной ({secpoints}/3)";
+        //неизвестность
+        int unknown = 0;
+        if(Preferences.Get("sunpower", false))
+        {
+            sunpower.Source = "sunpoweranime.gif";
+            sunpowertext.Text = "Солнечная фигура";
+            unknown++;
+        }
+        if(Preferences.Get("asteroids", 0) >= 100)
+        {
+            asters.Source = "astersanime.gif";
+            asterstext.Text = "Самоцветы";
+            unknown++;
+        }
+        if (Preferences.Get("solar", false))
+        {
+            solar.Source = "solaranime.gif";
+            solartext.Text = "Планетарная система";
+            unknown++;
+        }
+        easters.Text = $"Неизвестность ({unknown}/3)";
     }
 
     private void back_Clicked(object sender, EventArgs e)
@@ -232,10 +297,45 @@ public partial class collect : ContentPage
         if (level10text.Text != "???") Navigation.PushModalAsync(new achievement("level10", true));
         else Navigation.PushModalAsync(new achievement("level10", false));
     }
+    private void level20_Tapped(object sender, EventArgs e)
+    {
+        if (level20text.Text != "???") Navigation.PushModalAsync(new achievement("level20", true));
+        else Navigation.PushModalAsync(new achievement("level20", false));
+    }
+    private void level30_Tapped(object sender, EventArgs e)
+    {
+        if (level30text.Text != "???") Navigation.PushModalAsync(new achievement("level30", true));
+        else Navigation.PushModalAsync(new achievement("level30", false));
+    }
+    private void level40_Tapped(object sender, EventArgs e)
+    {
+        if (level40text.Text != "???") Navigation.PushModalAsync(new achievement("level40", true));
+        else Navigation.PushModalAsync(new achievement("level40", false));
+    }
     private void level50_Tapped(object sender, EventArgs e)
     {
         if (level50text.Text != "???") Navigation.PushModalAsync(new achievement("level50", true));
         else Navigation.PushModalAsync(new achievement("level50", false));
+    }
+    private void level60_Tapped(object sender, EventArgs e)
+    {
+        if (level60text.Text != "???") Navigation.PushModalAsync(new achievement("level60", true));
+        else Navigation.PushModalAsync(new achievement("level60", false));
+    }
+    private void level70_Tapped(object sender, EventArgs e)
+    {
+        if (level70text.Text != "???") Navigation.PushModalAsync(new achievement("level70", true));
+        else Navigation.PushModalAsync(new achievement("level70", false));
+    }
+    private void level80_Tapped(object sender, EventArgs e)
+    {
+        if (level80text.Text != "???") Navigation.PushModalAsync(new achievement("level80", true));
+        else Navigation.PushModalAsync(new achievement("level80", false));
+    }
+    private void level90_Tapped(object sender, EventArgs e)
+    {
+        if (level90text.Text != "???") Navigation.PushModalAsync(new achievement("level90", true));
+        else Navigation.PushModalAsync(new achievement("level90", false));
     }
     private void level100_Tapped(object sender, EventArgs e)
     {
@@ -259,13 +359,28 @@ public partial class collect : ContentPage
     }
     private void scientist_Tapped(object sender, EventArgs e)
     {
-        if (supporttext.Text != "???") Navigation.PushModalAsync(new achievement("scientist", true));
+        if (scientisttext.Text != "???") Navigation.PushModalAsync(new achievement("scientist", true));
         else Navigation.PushModalAsync(new achievement("scientist", false));
     }
     private void explorer_Tapped(object sender, EventArgs e)
     {
-        if (supporttext.Text != "???") Navigation.PushModalAsync(new achievement("explorer", true));
+        if (explorertext.Text != "???") Navigation.PushModalAsync(new achievement("explorer", true));
         else Navigation.PushModalAsync(new achievement("explorer", false));
+    }
+    private void sunpower_Tapped(object sender, EventArgs e)
+    {
+        if (sunpowertext.Text != "???") Navigation.PushModalAsync(new achievement("sunpower", true));
+        else Navigation.PushModalAsync(new achievement("sunpower", false));
+    }
+    private void asters_Tapped(object sender, EventArgs e)
+    {
+        if (asterstext.Text != "???") Navigation.PushModalAsync(new achievement("asteroids", true));
+        else Navigation.PushModalAsync(new achievement("asteroids", false));
+    }
+    private void solar_Tapped(object sender, EventArgs e)
+    {
+        if (solartext.Text != "???") Navigation.PushModalAsync(new achievement("solar", true));
+        else Navigation.PushModalAsync(new achievement("solar", false));
     }
 
     private async void rotate()

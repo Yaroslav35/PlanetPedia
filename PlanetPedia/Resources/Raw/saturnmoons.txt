@@ -8,3 +8,7 @@ enceladus.png
 reya.png
 Япет
 yapet.png
+Диона
+dione.png
+Тефия
+tephia.png

@@ -20,7 +20,7 @@ public partial class test : ContentPage
     {
         InitializeComponent();
 
-        List<VisualElement> elements = new List<VisualElement>() {num, question, a1, a2, a3, a4, flexbox, finish, tresh};
+        List<VisualElement> elements = new List<VisualElement>() {num, question, a1, a2, a3, a4, flexbox, finish};
         second.Add(result);
         foreach (VisualElement element in elements) element.Opacity = 0;
         anim = true;
@@ -68,7 +68,7 @@ public partial class test : ContentPage
         InitializeComponent();
         mode = mode_get;
 
-        List<VisualElement> elements = new List<VisualElement>() { num, question, a1, a2, a3, a4, flexbox, finish, tresh };
+        List<VisualElement> elements = new List<VisualElement>() { num, question, a1, a2, a3, a4, flexbox, finish};
         second.Add(result);
         foreach (VisualElement element in elements) element.Opacity = 0;
         anim = true;
@@ -153,7 +153,7 @@ public partial class test : ContentPage
     protected async override void OnAppearing()
     {
         base.OnAppearing();
-        List<VisualElement> elements = new List<VisualElement>() { num, question, a1, a2, a3, a4, flexbox, finish, tresh };
+        List<VisualElement> elements = new List<VisualElement>() { num, question, a1, a2, a3, a4, flexbox, finish};
 
         await Task.Delay(300);
         foreach (VisualElement element in elements)
@@ -263,6 +263,7 @@ public partial class test : ContentPage
             if (!dir.Contains("_control")) answer.Text = $"Правильный ответ: {data[i, 1].Split(";")[4]}";
             else answer.Text = "Правильный ответ: ???";
             answer.FontSize = 16;
+            answer.TextColor = Colors.White;
             answer.HorizontalTextAlignment = TextAlignment.Center;
             answer.Margin = new Thickness(0, 10, 0, 0);
             second.Add(answer);
@@ -270,6 +271,7 @@ public partial class test : ContentPage
 
             Label my = new Label();
             my.Text = $"Ваш ответ: {rights[i]}";
+            my.TextColor = Colors.White;
             my.FontSize = 16;
             my.HorizontalTextAlignment = TextAlignment.Center;
             my.Margin = new Thickness(0, 10, 0, 0);

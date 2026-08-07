@@ -6,3 +6,5 @@ callisto.png
 ganymede.png
 Европа
 europa.png
+Амальтея
+amaltea.png

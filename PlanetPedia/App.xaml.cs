@@ -6,6 +6,7 @@
         {
             InitializeComponent();
 
+            UserAppTheme = AppTheme.Dark;
             var _achievementService = new AchievementService();
         }
 

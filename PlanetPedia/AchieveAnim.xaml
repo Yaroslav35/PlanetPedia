@@ -31,6 +31,7 @@
                     Margin="10,10,10,0"/>
                 <Image 
                     x:Name="img"
+                    IsAnimationPlaying="True"
                     Source="animecard.png"
                     WidthRequest="150"
                     Rotation="-10"

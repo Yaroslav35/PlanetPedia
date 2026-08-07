@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlanetPedia.spacenew"
+             Title="">
+    <Grid>
+        <Image Source="cosmos.png"
+               Opacity="0.9"
+               Aspect="AspectFill"/>
+        <Label 
+                x:Name="scroll"
+                Text="Расстояние:"
+                HorizontalTextAlignment="End"
+                Margin="0,0,10,0"
+                TextColor="White"/>
+        <ScrollView x:Name="scrollview" Scrolled="scrollview_Scrolled" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout>
+                <Label 
+                    Text="Пространство"
+                    HorizontalOptions="Center"
+                    TextColor="White"
+                    FontSize="36"
+                    FontAttributes="Bold"
+                    Margin="0,20,0,0"/>
+                <HorizontalStackLayout Margin="0,40,0,0" HorizontalOptions="Center">
+                    <Grid>
+                        <Image 
+                x:Name="lvlpic"
+                Source="asterlvl11.png"
+                HeightRequest="100"/>
+                        <Label
+                x:Name="labellvl"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Text="100"
+                FontSize="36"
+                FontAttributes="Bold"
+                TextColor="white"/>
+                    </Grid>
+                    <VerticalStackLayout Margin="20,0,0,0">
+                        <Label 
+                x:Name="lvltitle"
+                Text="Уровень 100"
+                FontSize="24"
+                TextColor="White"
+                Margin="0,20,0,0"/>
+                        <Label 
+                x:Name="progress"
+                Text="Опыт: 99999/100000"
+                FontSize="16"
+                TextColor="White"
+                Margin="0,5,0,0"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <FlexLayout Direction="Row" JustifyContent="SpaceAround" Wrap="Wrap" Margin="0,80,0,0" HorizontalOptions="Center">
+                    <VerticalStackLayout x:Name="testbox">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="testsClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image 
+                            x:Name="rot1"
+                            Source="testico.png"
+                            HeightRequest="90"/>
+                        <Label 
+                            Text="Тесты"
+                            TextColor="White"
+                            HorizontalOptions="Center"
+                            FontSize="24"
+                            Margin="0,20,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="chestClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image 
+                            x:Name="rot2"
+                            Source="chest.png"
+                            HeightRequest="90"/>
+                        <Label 
+                            x:Name="rewardlbl"
+                            Text="Забери!"
+                            TextColor="White"
+                            HorizontalOptions="Center"
+                            FontSize="24"
+                            Margin="0,20,0,0"/>
+                    </VerticalStackLayout>
+                </FlexLayout>
+
+                <Label 
+                    Text="Вперёд!"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="#dddddd"
+                    HorizontalOptions="Center"
+                    Margin="0,100,0,0"/>
+                <Label 
+                    Text=">>"
+                    Rotation="90"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="#dddddd"
+                    HorizontalOptions="Center"
+                    Margin="0,20,0,0"/>
+                <Label 
+                    Text="Экзопланеты"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="#dddddd"
+                    HorizontalOptions="Center"
+                    Margin="0,300,0,0"
+                    Opacity="0.9"/>
+                <FlexLayout Direction="Row" JustifyContent="SpaceAround" Wrap="Wrap" Margin="0,150,0,0">
+                    <VerticalStackLayout>
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="keplerClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image 
+                            Source="kepler22.png"
+                            HeightRequest="100"/>
+                        <Label
+                            Text="Kepler-22b"
+                            TextColor="White"
+                            FontSize="24"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="proximaClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image 
+                            Source="proximab.png"
+                            HeightRequest="100"/>
+                        <Label
+                            Text="Proxima b"
+                            TextColor="White"
+                            FontSize="24"/>
+                    </VerticalStackLayout>
+                </FlexLayout>
+                <FlexLayout Direction="Row" JustifyContent="SpaceAround" Wrap="Wrap" Margin="0,200,0,0">
+                    <VerticalStackLayout>
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="gjClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image 
+                            Source="gj1214b.png"
+                            HeightRequest="100"/>
+                        <Label
+                            Text="gj 1412b"
+                            TextColor="White"
+                            FontSize="24"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="corotClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image 
+                            Source="corot7b.png"
+                            HeightRequest="100"/>
+                        <Label
+                            Text="Corot 7b"
+                            TextColor="White"
+                            FontSize="24"/>
+                    </VerticalStackLayout>
+                </FlexLayout>
+                <FlexLayout Direction="Row" JustifyContent="SpaceAround" Wrap="Wrap" Margin="0,200,0,0">
+                    <VerticalStackLayout>
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="tresClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image 
+                            Source="tres2b.png"
+                            HeightRequest="100"/>
+                        <Label
+                            Text="Tres 2b"
+                            TextColor="White"
+                            HorizontalOptions="Center"
+                            FontSize="24"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="hdClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image 
+                            Source="hd189733ab.png"
+                            HeightRequest="100"/>
+                        <Label
+                            Text="HD 189733 A b"
+                            TextColor="White"
+                            FontSize="24"/>
+                    </VerticalStackLayout>
+                </FlexLayout>
+                <VerticalStackLayout Margin="0,100,0,0">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="supersaturnClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+                        Source="supersaturn.png"
+                        RotationX="60"
+                        Rotation="-10"
+                        HeightRequest="300"/>
+                    <Label 
+                        Text="J1407 (СуперСатурн)"
+                        Margin="0,-30,0,0"
+                        HorizontalOptions="Center"
+                        TextColor="White"
+                        FontSize="24"/>
+                </VerticalStackLayout>
+
+                <Label 
+                    Text="Космические объекты"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="#dddddd"
+                    HorizontalOptions="Center"
+                    Margin="0,300,0,0"
+                    Opacity="0.9"/>
+
+                <VerticalStackLayout Margin="0,200,80,0" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="pulsarClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+                        x:Name="rot3"
+                        Source="pulsar.png"
+                        HeightRequest="120"/>
+                    <Label
+                        Text="Нейтронная звезда"
+                        TextColor="White"
+                        Margin="0,10,0,0"
+                        FontSize="24"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="60,200,0,0" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="cometClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+                        Source="comet.png"
+                        HeightRequest="100"/>
+                    <Label
+                        Text="Комета"
+                        TextColor="White"
+                        Margin="0,10,0,0"
+                        FontSize="24"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,200,0,0">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="oortaClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+                        Source="oorta.png"
+                        HeightRequest="250"/>
+                    <Label 
+                        Text="Облако Оорта"
+                        HorizontalOptions="Center"
+                        TextColor="White"
+                        FontSize="24"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,300,0,0">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="milkywayClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+                        x:Name="rot4"
+                        Source="milkyway.png"
+                        HeightRequest="250"/>
+                    <Label 
+                        Text="Млечный Путь"
+                        HorizontalOptions="Center"
+                        TextColor="White"
+                        FontSize="24"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,300,0,0">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="attractorClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+        Source="attractor.png"
+        HeightRequest="250"/>
+                    <Label 
+        Text="Великий Аттрактор"
+        HorizontalOptions="Center"
+        TextColor="White"
+        FontSize="24"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,300,0,0">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="voidClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+        Source="voidp.png"
+        HeightRequest="250"/>
+                    <Label 
+        Text="Воид"
+        HorizontalOptions="Center"
+        TextColor="White"
+        FontSize="24"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,300,0,0">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="nebulaClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+        Source="nebula.png"
+        HeightRequest="250"/>
+                    <Label 
+        Text="Туманность"
+        HorizontalOptions="Center"
+        TextColor="White"
+        FontSize="24"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,300,0,0">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="laniakeaClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+        Source="laniakea.png"
+        HeightRequest="250"/>
+                    <Label 
+        Text="Ланиакея"
+        HorizontalOptions="Center"
+        TextColor="White"
+        FontSize="24"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,300,0,0">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="webClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image
+                        Source="webspace.png"
+                        HeightRequest="250"/>
+                    <Label 
+        Text="Космическая Паутина"
+        HorizontalOptions="Center"
+        TextColor="White"
+        FontSize="24"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout Margin="0,300,0,0">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="blackholeClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image 
+                        Source="ton618.png"
+                        HeightRequest="300"/>
+                    <Label 
+                        Text="Черная дыра"
+                        HorizontalOptions="Center"
+                        TextColor="White"
+                        FontSize="24"/>
+                </VerticalStackLayout>
+
+                <Label 
+                    Text="Ещё более странная зона..."
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="#dddddd"
+                    HorizontalOptions="Center"
+                    Margin="0,200,0,0"
+                    Opacity="0.6"/>
+
+                <Image 
+                    x:Name="easter1"
+                    Source="blackhole.png"
+                    HeightRequest="100"
+                    Opacity="0.5"
+                    Margin="0,700,150,0"
+                    HorizontalOptions="End"/>
+                <FlexLayout Direction="Row" JustifyContent="SpaceAround" Wrap="Wrap" Margin="0,1500,0,0">
+                    <Image 
+                        x:Name="easter2"
+                        BindingContext="0"
+                        Source="asterlvl2.png"
+                        HeightRequest="50"
+                        Margin="5,15,5,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="boomTapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        x:Name="easter3"
+                        BindingContext="1"
+                        Source="asterlvl4.png"
+                        HeightRequest="50"
+                        Margin="5,-7,5,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="boomTapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        x:Name="easter4"
+                        BindingContext="2"
+                        Source="asterlvl6.png"
+                        HeightRequest="50"
+                        Margin="5,2,5,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="boomTapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        x:Name="easter5"
+                        BindingContext="3"
+                        Source="asterlvl8.png"
+                        HeightRequest="50"
+                        Margin="5,-4,5,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="boomTapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        x:Name="easter6"
+                        BindingContext="4"
+                        Source="asterlvl9.png"
+                        HeightRequest="50"
+                        Margin="5,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="boomTapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        x:Name="easter7"
+                        BindingContext="5"
+                        Source="asterlvl11.png"
+                        HeightRequest="50"
+                        Margin="5,5,5,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="boomTapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </FlexLayout>
+                <Label 
+                    x:Name="counter"
+                    Text="Счётчик"
+                    FontSize="24"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,30,0,0"
+                    Opacity="0"/>
+
+                <VerticalStackLayout Margin="100,3000,0,0">
+                    <Image 
+                        Source="astronaut.png"
+                        HorizontalOptions="Start"
+                        Margin="15,0,0,0"
+                        HeightRequest="50"/>
+                    <Image 
+                        x:Name="easter8"
+                        Source="moon.png"
+                        HeightRequest="80"
+                        Margin="0,-7,0,0"
+                        HorizontalOptions="Start"/>
+                </VerticalStackLayout>
+                <Image 
+                    Source="andromeda.png"
+                    Opacity="0.2"
+                    Margin="10,5000,10,0"/>
+
+                <Image
+                    x:Name="key"
+                    Source="key.png"
+                    HeightRequest="40"
+                    HorizontalOptions="Start"
+                    Margin="90,4000,0,0">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="keyTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <HorizontalStackLayout HorizontalOptions="End" Margin="0,8000,40,0">
+                    <Image 
+                        x:Name="easter9"
+                        Source="sun.png"
+                        HeightRequest="40"/>
+                    <Label 
+                        Text="Our Home?"
+                        FontAttributes="Bold"
+                        VerticalOptions="Center"
+                        TextColor="White"
+                        Margin="10,0,0,0"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout x:Name="solarcontainer" Margin="-800,10000,0,0">
+                    <Image 
+                        Source="neptune.png"
+                        HeightRequest="40"
+                        Margin="10,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="solar_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        Source="uranus.png"
+                        HeightRequest="50"
+                        Margin="10,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="solar_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        Source="saturn.png"
+                        HeightRequest="80"
+                        Margin="10,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="solar_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        Source="jupiter.png"
+                        HeightRequest="100"
+                        Margin="10,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="solar_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        Source="mars.png"
+                        HeightRequest="20"
+                        Margin="10,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="solar_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        Source="earth.png"
+                        HeightRequest="30"
+                        Margin="10,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="solar_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        Source="venus.png"
+                        HeightRequest="30"
+                        Margin="10,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="solar_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        Source="mercury.png"
+                        HeightRequest="15"
+                        Margin="10,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="solar_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Image 
+                        Source="sun.png"
+                        HeightRequest="150"
+                        Margin="10,0">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="solar_Tapped"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </HorizontalStackLayout>
+                <Label 
+                    x:Name="solarlabel"
+                    Text="Нажми для получения достижения"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    Opacity="0"
+                    TextColor="White"
+                    Margin="15,40,15,0"/>
+                <Label Margin="0,1000,0,0"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

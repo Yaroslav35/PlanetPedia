@@ -4,3 +4,7 @@ miranda.png
 titania.png
 Оберон
 oberon.png
+Ариэль
+ariel.png
+Умбриэль
+umbriel.png

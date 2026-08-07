@@ -1,7 +1,7 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CommunityToolkit.Maui;
+using Microsoft.Extensions.Logging;
+using Plugin.LocalNotification;
 using ZXing.Net.Maui.Controls;
-
-using CommunityToolkit.Maui;
 
 namespace PlanetPedia
 {
@@ -22,8 +22,11 @@ namespace PlanetPedia
                 });
 
             builder.Services.AddSingleton<AchievementService>();
+#if ANDROID || IOS
+            builder.UseLocalNotification();
+#endif
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();

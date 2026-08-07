@@ -5,9 +5,9 @@
              Title="">
 
     <Grid>
-        <Image Source="background.png"
-               Aspect="AspectFill"
-               Opacity="0.5"/>
+        <Image Source="cosmos.png"
+               Opacity="0.9"
+               Aspect="AspectFill"/>
 
         <ScrollView>
             <VerticalStackLayout>
@@ -16,13 +16,14 @@
                     Text="Проверка..."
                     FontSize="20"
                     FontAttributes="Bold"
-                    TextColor="Black"
+                    TextColor="White"
                     Margin="15,5,0,5" />
                 <VerticalStackLayout x:Name="block1">
                 <Label 
                     x:Name="info"
                     Text="Информация о приложении"
                     FontAttributes="Italic"
+                    TextColor="White"
                     Margin="15,10,0,0"/>
                 <Border x:Name="border1"
                         Stroke="Black" 
@@ -31,50 +32,44 @@
                     <VerticalStackLayout>
                         <Label 
                             Text="Приложение: PlanetPedia - Всё о космосе"
+                            TextColor="White"
                             FontSize="14"
-                            TextColor="{AppThemeBinding Light=Black, Dark=White}"
-                            FontAttributes="Bold"
                             HorizontalOptions="Start"
                             Margin="15,10,0,0"/>
                         <Label 
-                            Text="Версия: 1.0.1"
+                            Text="Версия: 1.2.0"
                             FontSize="14"
-                            TextColor="{AppThemeBinding Light=Black, Dark=White}"
-                            FontAttributes="Bold"
+                            TextColor="White"
                             HorizontalOptions="Start"
                             Margin="15,15,0,0"/>
                         <Label 
                             Text="Разработчик: Ярослав Тютюнник (TeZoR)"
                             FontSize="14"
-                            TextColor="{AppThemeBinding Light=Black, Dark=White}"
-                            FontAttributes="Bold"
+                            TextColor="White"
                             HorizontalOptions="Start"
                             Margin="15,15,0,0"/>
                             <Button 
                             x:Name="wikib"
                             Text="Источник: Wikipedia"
                             FontSize="14"
-                            FontAttributes="Bold"
                             HorizontalOptions="Start"
                             BackgroundColor="Transparent"
-                            TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                            TextColor="White"
                             Margin="1,15,0,0"
                             Clicked="wikib_Clicked"/>
                             <Button 
                             x:Name="objb"
                             Text="3D модели: Sketchfab"
                             FontSize="14"
-                            FontAttributes="Bold"
                             HorizontalOptions="Start"
                             BackgroundColor="Transparent"
-                            TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                            TextColor="White"
                             Margin="1,0,0,0"
                             Clicked="objb_Clicked"/>
                         <Label 
                             Text="Спасибо за использование :)"
                             FontSize="14"
-                            TextColor="{AppThemeBinding Light=Black, Dark=White}"
-                            FontAttributes="Bold"
+                            TextColor="White"
                             HorizontalOptions="Start"
                             Margin="15,5,0,5"/>
                     </VerticalStackLayout>
@@ -84,6 +79,7 @@
                 <Label 
                     x:Name="sett1"
                     Text="Настройки страницы"
+                    TextColor="White"
                     FontAttributes="Italic"
                     Margin="15,10,0,0"/>
                 <Border x:Name="border2"
@@ -99,7 +95,7 @@
                                 OnColor="#aaaaaa"/>
                             <Label
                                 x:Name="vid_desc"
-                                TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                TextColor="White"
                                 Text="Просмотр видео"
                                 Margin="-100,9,0,0"/>
                         </StackLayout>
@@ -112,16 +108,94 @@
                             <Label
                                 x:Name="obj_desc"
                                 Text="Просмотр 3D"
-                                TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                                TextColor="White"
                                 Margin="-100,9,0,0"/>
                         </StackLayout>
-                        <Label 
+                            <StackLayout Orientation="Horizontal" Margin="0,10,0,0">
+                                <Switch 
+                                    x:Name="testscheck"
+                                    Margin="15,0,0,0"
+                                    Toggled="testscheck_Toggled"
+                                    OnColor="#aaaaaa"/>
+                                <Label
+                                    x:Name="testscheck_desc"
+                                    Text="Помечать пройденные тесты"
+                                    TextColor="White"
+                                    Margin="-100,9,0,0"/>
+                            </StackLayout>
+                            <Label 
                             Text="Используйте данные настройки чтобы повысить производительность приложения!"
-                            TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                            TextColor="White"
                             Margin="17,5,0,5"
                             FontSize="12"/>
                     </VerticalStackLayout>
                 </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout x:Name="block6">
+                    <Label 
+                        Text="Настройки анимаций"
+                        TextColor="White"
+                        FontAttributes="Italic"
+                        Margin="15,10,0,0"/>
+                    <Border x:Name="border6" Stroke="Black" Margin="15,5,15,10">
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Скорость вращения спутников"
+                                TextColor="White"
+                                Margin="17,5,0,5"
+                                FontSize="14"/>
+                            <Label
+                                x:Name="speedl"
+                                Text="Текущая скорость: 1.0x"
+                                Margin="22,5,0,5"/>
+                            <Slider
+                                x:Name="speeds"
+                                Margin="15,0"
+                                Maximum="10"
+                                Minimum="0.1"
+                                ValueChanged="speeds_DragCompleted"/>
+                            <HorizontalStackLayout Margin="0,15,0,0">
+                                <Switch 
+                                    x:Name="splash"
+                                    Margin="15,0,0,0"
+                                    OnColor="#aaaaaa"
+                                    Toggled="splash_Toggled"/>
+                                <Label
+                                    x:Name="splash_desc"
+                                    Text="Показывать сплэши *"
+                                    TextColor="White"
+                                    Margin="-100,9,0,0"/>
+                            </HorizontalStackLayout>
+                            <Label 
+                                Text="* Сплэш - уведомление, отображаемое сверху. Например, уведомление об открытии пространства"
+                                Margin="15,10,0,0"
+                                TextColor="White"
+                                FontSize="12"/>
+                            <Label Margin="0,-7,0,0"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+                <VerticalStackLayout x:Name="block7">
+                    <Label 
+                        Text="Уведомления"
+                        TextColor="White"
+                        FontAttributes="Italic"
+                        Margin="15,10,0,0"/>
+                    <Border x:Name="border7" Stroke="Black" Margin="15,5,15,10">
+                        <VerticalStackLayout>
+                            <HorizontalStackLayout>
+                                <CheckBox 
+                                    x:Name="daily"
+                                    Margin="5,0,0,0"
+                                    Color="#8575eb"
+                                    CheckedChanged="daily_CheckedChanged"/>
+                                <Label 
+                                    Text="Ежедневный бонус"
+                                    VerticalOptions="Center"
+                                    TextColor="White"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
                 </VerticalStackLayout>
                 <VerticalStackLayout x:Name="block3">
                 <Label 
@@ -165,6 +239,7 @@
                 <Label 
                     x:Name="sett3"
                     Text="Оффлайн загрузка"
+                    TextColor="White"
                     FontAttributes="Italic"
                     Margin="15,10,0,0"/>
                 <Border x:Name="border4"
@@ -179,7 +254,7 @@
                             Margin="30, 10"
                             MaximumWidthRequest="500"
                             TextColor="White"
-                            BackgroundColor="{AppThemeBinding Light=#2C3E50, Dark=#34495E}"
+                            BackgroundColor="#8575eb"
                             Clicked="offlineb_Clicked"/>
                     </VerticalStackLayout>
                 </Border>
@@ -188,11 +263,13 @@
                 <Label 
                     x:Name="sett4"
                     Text="Тесты"
+                    TextColor="White"
                     FontAttributes="Italic"
                     Margin="15,10,0,0"/>
                 <Label 
                     x:Name="count"
                     Text="Пройдено тестов: 0"
+                    TextColor="White"
                     Margin="15,10,0,0"
                     FontAttributes="Italic"/>
                 <Border x:Name="border5"
