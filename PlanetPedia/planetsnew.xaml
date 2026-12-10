@@ -2,10 +2,18 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="PlanetPedia.planetsnew"
-             Title="">
-
-    <Grid>
+             Title=""
+             SizeChanged="ContentPage_SizeChanged">
+    <Grid x:Name="main">
         <!-- Фоновое изображение -->
+        <Image 
+            x:Name="splash"
+            Source="achivements.png"
+            Aspect="AspectFill"
+            IsAnimationPlaying="True"
+            WidthRequest="500"
+            HeightRequest="500"
+            />
         <Image Source="cosmos.png"
                Opacity="0.9"
                Aspect="AspectFill"/>
@@ -14,12 +22,57 @@
             Text="Скролл:"
             TextColor="White"
             HorizontalOptions="End"
-            Margin="5,5,15,5"
+            VerticalOptions="Start"
+            Margin="5,5,40,5"
             FontSize="16"
-            FontFamily="FriendlySans"/>
+            FontFamily="FriendlySans"
+            ZIndex="999"
+            HeightRequest="50"/>
+        <Image x:Name="quicksett"
+               Source="settings.png"
+               WidthRequest="45"
+               HorizontalOptions="End"
+               VerticalOptions="Start"
+               Margin="10,40,13,10"
+               ZIndex="998">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="settings_Tapped"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <Image x:Name="quickroad"
+               Source="book.png"
+               WidthRequest="40"
+               HorizontalOptions="End"
+               VerticalOptions="Start"
+               Margin="10,92,13,10"
+               ZIndex="998">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="roadb_Tapped"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <Image x:Name="arrow"
+               Source="arrow.png"
+               WidthRequest="20"
+               HorizontalOptions="End"
+               VerticalOptions="Start"
+               Margin="10,7,10,10"
+               ZIndex="998">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="hide" />
+            </Image.GestureRecognizers>
+        </Image>
         <!-- Основной контент -->
-        <ScrollView x:Name="scrollview" VerticalScrollBarVisibility="Never" Margin="0,30,0,0">
+        <ScrollView x:Name="scrollview" VerticalScrollBarVisibility="Never" Margin="0,0,0,0">
             <VerticalStackLayout Spacing="50" Padding="20,30">
+                <Label
+                    x:Name="debugmode"
+                    Text="Режим разработчика"
+                    HorizontalTextAlignment="Center"
+                    FontSize="22"
+                    IsVisible="False"
+                    Margin="0,-20">
+                    
+                </Label>
                 <Label 
                     Text="PlanetPedia"
                     TextColor="White"
@@ -34,14 +87,28 @@
                     Margin="0,-40,0,100"
                     FontFamily="FriendlySans"/>
                 <FlexLayout Direction="Row" JustifyContent="SpaceAround" Margin="20,0,20,0">
-                    <VerticalStackLayout>
+                    <VerticalStackLayout IsVisible="False">
                         <Image x:Name="camerab" Source="camera.png" HeightRequest="100">
                             <Image.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="camera_Tapped"/>
+                                
                             </Image.GestureRecognizers>
                         </Image>
                         <Label 
                             Text="Камера"
+                            TextColor="White"
+                            Margin="0,10,0,0"
+                            HorizontalTextAlignment="Center"
+                            FontSize="22"
+                            FontFamily="FriendlySans"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <Image x:Name="roadb" Source="book.png" HeightRequest="100">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="roadb_Tapped"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                        <Label 
+                            Text="Путеводитель"
                             TextColor="White"
                             Margin="0,10,0,0"
                             HorizontalTextAlignment="Center"
@@ -89,7 +156,8 @@
                         <Image Source="sun.png"
                                HeightRequest="250"
                                WidthRequest="250"
-                               Aspect="AspectFit">
+                               Aspect="AspectFit"
+                               x:Name="sun">
                             <Image.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="sunb_Clicked"/>
                             </Image.GestureRecognizers>
@@ -127,6 +195,11 @@
                 </VerticalStackLayout>
 
                 <!-- Венера -->
+                <Image 
+                    x:Name="venus13"
+                    Source="venus13.png"
+                    HeightRequest="18"
+                    Margin="0,0,0,-58"/>
                 <VerticalStackLayout Spacing="15">
                     <Frame BackgroundColor="Transparent"
                            Padding="0"
@@ -213,10 +286,26 @@
                            WidthRequest="20"
                            HeightRequest="20"
                            TranslationX="145">
-                            <Image Source="orion.png"
+                            <Image x:Name="orion"
+                                    Source="orion.png"
                                     Aspect="AspectFit"
                                     Rotation="30">
                             </Image>
+                        </Frame>
+                        <!-- МКС-->
+                        <Frame BackgroundColor="Transparent"
+                           Padding="0"
+                           BorderColor="Transparent"
+                           CornerRadius="25"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           WidthRequest="20"
+                           HeightRequest="20"
+                           TranslationY="75">
+                            <Image x:Name="iss"
+                                Source="iss.png"
+                                Aspect="AspectFit"
+                                Rotation="30"/>
                         </Frame>
                     </Grid>
 
@@ -439,6 +528,23 @@
                                 </Image.GestureRecognizers>
                             </Image>
                         </Frame>
+
+                        <!-- Юнона -->
+                        <Frame BackgroundColor="Transparent"
+                               Padding="0"
+                               BorderColor="Transparent"
+                               CornerRadius="20"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               WidthRequest="15"
+                               HeightRequest="15"
+                               TranslationX="68"
+                               TranslationY="-68">
+                            <Image x:Name="junona"
+                                Source="junona.png"
+                                Aspect="AspectFit">
+                            </Image>
+                        </Frame>
                     </Grid>
 
                 </VerticalStackLayout>
@@ -608,6 +714,23 @@
                                 <Image.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="tephiab_Clicked"/>
                                 </Image.GestureRecognizers>
+                            </Image>
+                        </Frame>
+
+                        <!-- Кассини -->
+                        <Frame BackgroundColor="Transparent"
+                               Padding="0"
+                               BorderColor="Transparent"
+                               CornerRadius="18"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               TranslationX="0"
+                               TranslationY="-40">
+                            <Image  x:Name="cassini"
+                                    Source="cassini.png"
+                                    Aspect="AspectFit">
                             </Image>
                         </Frame>
                     </Grid>
@@ -833,7 +956,14 @@
                     </Image.GestureRecognizers>
                 </Image>
 
-                <Grid Margin="0,100,0,15" Opacity="0.5">
+                <Image 
+                    x:Name="newhorizontes"
+                    Source="newhorizontes.png"
+                    HeightRequest="20"
+                    HorizontalOptions="End"
+                    Margin="0,80,10,0"/>
+
+                <Grid Margin="0,10,0,15" Opacity="0.5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition></ColumnDefinition>
                         <ColumnDefinition></ColumnDefinition>

@@ -23,6 +23,8 @@ public partial class card : ContentPage
     Border testsurl;
 	int id = 0;
 
+    bool appear;
+
 	Dictionary<Border, double> boxheights;
 
 	string imgsource = "";
@@ -85,6 +87,7 @@ public partial class card : ContentPage
 		filemode = filemode_get;
 		id = id_get;
         testsurl = tests;
+        appear = true;
 
         foreach (VisualElement element in elements) element.Opacity = 0;
 
@@ -100,7 +103,17 @@ public partial class card : ContentPage
         if (filemode) read();
 
 		update();
+        Learn();
 	}
+
+    private async void Learn()
+    {
+        await Task.Delay(30000);
+        string learn = Preferences.Get("learn", "");
+        
+        if (!learn.Contains(file.Split(".")[0]) && appear) learn += file.Split(".")[0] + ";";
+        Preferences.Set("learn", learn);
+    }
 
 	private async void database()
 	{
@@ -642,6 +655,8 @@ public partial class card : ContentPage
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+
+        appear = false;
 		try
 		{
 			if (!filemode)

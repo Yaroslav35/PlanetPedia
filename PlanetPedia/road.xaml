@@ -1,0 +1,724 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PlanetPedia.road"
+             Title="">
+    <Grid>
+        <Image Source="cosmos.png"
+               Opacity="0.9"
+               Aspect="AspectFill"/>
+        <ScrollView>
+            <VerticalStackLayout x:Name="stack">
+                <Label 
+                    Text="Путеводитель"
+                    TextColor="White"
+                    FontSize="36"
+                    HorizontalOptions="Center"
+                    Margin="0,15,0,0"
+                    BindingContext="1"/>
+                <Label 
+                    Text="Исследуй PlanetPedia"
+                    TextColor="White"
+                    FontSize="26"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,10,0,0"
+                    BindingContext="1"/>
+                <Label 
+                    Text="Рекомендовано проходить в предложенном порядке"
+                    TextColor="White"
+                    FontSize="16"
+                    HorizontalTextAlignment="Center"
+                    Margin="10,10,10,0"
+                    BindingContext="1"/>
+                <Label 
+                    x:Name="counter"
+                    Text="Прогресс 0/32 (0%)"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    Margin="0,30,0,0"
+                    BindingContext="1"/>
+                <Border Stroke="White" Margin="10,30,10,10" HeightRequest="100" BindingContext="1:sun">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier1" Tapped="tier1_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="sun.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Солнце: Теория"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Изучи материал: Солнце"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Солнце">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier2" Tapped="tier1_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="sun.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Солнце: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Солнце"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Солнце контрольный">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier3" Tapped="tier1_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="sun.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Солнце: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Солнце контр."
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="1:mercury">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier4" Tapped="tier4_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="mercury.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Меркурий: Теория"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Изучи материал: Меркурий"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Меркурий">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier5" Tapped="tier4_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="mercury.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Меркурий: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Меркурий"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Меркурий контрольный">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier6" Tapped="tier4_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="mercury.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Меркурий: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Меркурий контр."
+                                FontSize="14"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="1:venus">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier7" Tapped="tier7_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="venus.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Венера: Теория"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Изучи материал: Венера"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Венера">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier8" Tapped="tier7_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="venus.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Венера: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Венера"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Венера контрольный">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier9" Tapped="tier7_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="venus.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Венера: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Венера контр."
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="1:space">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier10" Tapped="tier10_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="space.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="ПРОСТРАНСТВО!!!"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,5,0,0"/>
+                            <Label 
+                                Text="Изучи пространство!"
+                                FontSize="18"
+                                Margin="0,1,0,0"/>
+                            <Label 
+                                x:Name="testcounter"
+                                Text="TEST"
+                                Margin="0,2,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="4:none">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier11" Tapped="tier10_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="chest.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Подарок"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Забери ежед. бонус"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="1:earth">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier12" Tapped="tier12_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="earth.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Земля: Теория"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Изучи материал: Земля"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Земля">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier13" Tapped="tier12_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="earth.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Земля: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Земля"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Земля контрольный">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier14" Tapped="tier12_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="earth.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Земля: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Земля контр."
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="1:mars">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier15" Tapped="tier15_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="mars.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Марс: Теория"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Изучи материал: Марс"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Марс">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier16" Tapped="tier15_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="mars.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Марс: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Марс"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Марс контрольный">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier17" Tapped="tier15_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="mars.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Марс: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Марс контр."
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="1:jupiter">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier18" Tapped="tier18_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="jupiter.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Юпитер: Теория"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Изучи материал: Юпитер"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Юпитер">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier19" Tapped="tier18_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="jupiter.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Юпитер: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Юпитер"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Юпитер контрольный">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier20" Tapped="tier18_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="jupiter.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Юпитер: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Юпитер контр."
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="1:saturn">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier21" Tapped="tier21_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="saturn.png"
+                            WidthRequest="80"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Сатурн: Теория"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Изучи материал: Сатурн"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Сатурн">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier22" Tapped="tier21_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="saturn.png"
+                            WidthRequest="80"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Сатурн: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Сатурн"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Сатурн контрольный">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier23" Tapped="tier21_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="saturn.png"
+                            WidthRequest="80"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Сатурн: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Сатурн контр."
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="1:uranus">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier24" Tapped="tier24_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="uranus.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Уран: Теория"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Изучи материал: Уран"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Уран">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier25" Tapped="tier24_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="uranus.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Уран: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Уран"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Уран контрольный">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier26" Tapped="tier24_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="uranus.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Уран: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Уран контр."
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="1:neptune">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier27" Tapped="tier27_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="neptune.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Нептун: Теория"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Изучи материал: Нептун"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Нептун">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier28" Tapped="tier27_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="neptune.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Нептун: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Нептун"
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="2:Нептун контрольный">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier29" Tapped="tier27_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="neptune.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="Нептун: Тест"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Пройди тест: Нептун контр."
+                                FontSize="18"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="5:4500">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier30" Tapped="tier10_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="asterlvl2.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="10 уровень"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Достигни 10 ур. в пространстве"
+                                FontSize="16"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="5:122500">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier31" Tapped="tier10_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="asterlvl6.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="50 уровень"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Достигни 50 ур. в пространстве"
+                                FontSize="16"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+                <Border Stroke="White" Margin="10" HeightRequest="100" BindingContext="5:495000">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer x:Name="tier32" Tapped="tier10_Tapped" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout>
+                        <Image 
+                            Source="asterlvl11.png"
+                            Margin="10"/>
+                        <VerticalStackLayout>
+                            <Label 
+                                Text="ПРЕЕЕСТИИИЖ!"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                Margin="0,10,0,0"/>
+                            <Label 
+                                Text="Достигни 1 прес. в пространстве"
+                                FontSize="16"
+                                Margin="0,5,0,0"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

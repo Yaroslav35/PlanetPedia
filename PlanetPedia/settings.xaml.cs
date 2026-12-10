@@ -13,10 +13,16 @@ public partial class settings : ContentPage
     bool isrun = false;
     bool initialized = false;
     bool anim = false;
+    bool splashO = true;
+    bool allowRot = true;
+    bool reverse = false;
+    bool zonds = true;
+
+    bool run = false;
     public settings()
 	{
 		InitializeComponent();
-        List<VisualElement> elements = new List<VisualElement>() {check, block1, block2, block6, block7, block3, block4, block5};
+        List<VisualElement> elements = new List<VisualElement>() {block1, block2, block6, block7, block3, block4, block5};
         anim = true;
 #if ANDROID
             vid_desc.Margin = new Thickness(5,13,0,0);
@@ -42,16 +48,39 @@ public partial class settings : ContentPage
         sett2.IsVisible = false;
         border3.IsVisible = false;
 
+
 #if WINDOWS || MACCATALYST
         block7.IsVisible = false;
 #endif
     }
+    private async void rot()
+    {
+        run = true;
+        while(run)
+        {
+            double speed = Preferences.Get("rotate_speed", 1.0);
+            await Task.Delay((int)(100 / speed));
+            int mult = 1;
 
+            bool allowRot = Preferences.Get("allow_rot", true);
+            bool reverse = Preferences.Get("reverse", false);
+
+            if (reverse) mult = -1;
+            else mult = 1;
+
+            if(allowRot) orbit.Rotation += 0.1f * mult;
+        }
+    }
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        run = false;
+    }
     protected async override void OnAppearing()
     {
         base.OnAppearing();
-        List<VisualElement> elements = new List<VisualElement>() { check, block1, block2, block6, block7, block3, block4, block5 };
-        update();
+        rot();
+        List<VisualElement> elements = new List<VisualElement>() { block1, block2, block6, block7, block3, block4, block5 };
         video = Preferences.Get("video", true);
         videos.IsToggled = video;
         obj = Preferences.Get("obj", true);
@@ -65,6 +94,17 @@ public partial class settings : ContentPage
         splashh = Preferences.Get("allow_splash", true);
         splash.IsToggled = splashh;
         speeds.Value = Preferences.Get("rotate_speed", 1.0);
+        splashO = Preferences.Get("mainSplash", true);
+        showsplash.IsChecked = splashO;
+        allowRot = Preferences.Get("allow_rot", true);
+        rotCheck.IsChecked = allowRot;
+        reverse = Preferences.Get("reverse", false);
+        reverseCheck.IsChecked = reverse;
+        zonds = Preferences.Get("zonds", true);
+        allowZonds.IsChecked = zonds;
+
+        if (allowRot) rotcontainer.IsVisible = true;
+        else rotcontainer.IsVisible = false;
 
         string tests = Preferences.Get("tests","");
         List<string> unique = new List<string>();
@@ -135,36 +175,6 @@ public partial class settings : ContentPage
     private void objb_Clicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new web("https://sketchfab.com/"));
-    }
-
-    private async void update()
-    {
-        isrun = true;
-        while (isrun)
-        {
-            await Task.Delay(1000);
-            try
-            {
-                using var ping = new Ping();
-                var reply = await ping.SendPingAsync("8.8.8.8", 100);
-
-                if(reply.Status == IPStatus.Success)
-                {
-                    check.Text = "Подключение в норме!";
-                    check.SetAppThemeColor(Label.TextColorProperty, Colors.LightGreen, Colors.LightGreen);
-                }
-                else
-                {
-                    check.Text = "Соединение...";
-                    check.SetAppThemeColor(Label.TextColorProperty, Colors.DarkRed, Colors.Red);
-                }
-            }
-            catch (Exception ex)
-            {
-                check.Text = "Соединение...";
-                check.SetAppThemeColor(Label.TextColorProperty, Colors.DarkRed, Colors.Red);
-            }
-        }
     }
 
     private void music_Toggled(object sender, ToggledEventArgs e)
@@ -243,5 +253,32 @@ public partial class settings : ContentPage
     {
         splashh = splash.IsToggled;
         Preferences.Set("allow_splash", splashh);
+    }
+
+    private void showsplash_CheckedChanged(object sender, CheckedChangedEventArgs e)
+    {
+        splashO = showsplash.IsChecked;
+        Preferences.Set("mainSplash", splashO);
+    }
+
+    private void rotCheck_CheckedChanged(object sender, CheckedChangedEventArgs e)
+    {
+        allowRot = rotCheck.IsChecked;
+        Preferences.Set("allow_rot", allowRot);
+
+        if (allowRot) rotcontainer.IsVisible = true;
+        else rotcontainer.IsVisible = false;
+    }
+
+    private void reverseCheck_CheckedChanged(object sender, CheckedChangedEventArgs e)
+    {
+        reverse = reverseCheck.IsChecked;
+        Preferences.Set("reverse", reverse);
+    }
+
+    private void allowZonds_CheckedChanged(object sender, CheckedChangedEventArgs e)
+    {
+        zonds = allowZonds.IsChecked;
+        Preferences.Set("zonds", zonds);
     }
 }

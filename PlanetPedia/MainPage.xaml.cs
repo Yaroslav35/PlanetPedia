@@ -26,11 +26,6 @@
             Navigation.PushAsync(new settings());
         }
 
-        private async void camera_Clicked(object sender, EventArgs e)
-        {
-            var cameraPermission = await CheckAndRequestPermission<Permissions.Camera>();
-            if (cameraPermission == PermissionStatus.Granted) await Navigation.PushAsync(new camera());
-        }
         public async Task<PermissionStatus> CheckAndRequestPermission<T>() where T : Permissions.BasePermission, new()
         {
             var status = await Permissions.CheckStatusAsync<T>();

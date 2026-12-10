@@ -11,10 +11,50 @@
                 x:Name="scroll"
                 Text="Расстояние:"
                 HorizontalTextAlignment="End"
-                Margin="0,0,10,0"
-                TextColor="White"/>
+                Margin="0,5,40,0"
+                TextColor="White"
+            VerticalOptions="Start"
+                HeightRequest="50"
+                ZIndex="999"/>
+        <Image x:Name="quicksett"
+       Source="settings.png"
+       WidthRequest="45"
+       HorizontalOptions="End"
+       VerticalOptions="Start"
+       Margin="10,35,10,10"
+       ZIndex="998">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="settings_Tapped"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <Image x:Name="quickroad"
+       Source="book.png"
+       WidthRequest="40"
+       HorizontalOptions="End"
+       VerticalOptions="Start"
+       Margin="10,88,13,10"
+       ZIndex="998">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="roadb_Tapped"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <Image x:Name="arrow"
+           Source="arrow.png"
+           WidthRequest="20"
+           HorizontalOptions="End"
+           VerticalOptions="Start"
+           Margin="10,7,10,10"
+           ZIndex="998">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="hide" />
+            </Image.GestureRecognizers>
+        </Image>
         <ScrollView x:Name="scrollview" Scrolled="scrollview_Scrolled" VerticalScrollBarVisibility="Never">
             <VerticalStackLayout>
+                <Image 
+                    x:Name="sample"
+                    Source="supernova.png"
+                    IsVisible="False"/>
                 <Label 
                     Text="Пространство"
                     HorizontalOptions="Center"
@@ -80,6 +120,21 @@
                         <Label 
                             x:Name="rewardlbl"
                             Text="Забери!"
+                            TextColor="White"
+                            HorizontalOptions="Center"
+                            FontSize="24"
+                            Margin="0,20,0,0"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout>
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="eventClicked"/>
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image 
+                            x:Name="rot5"
+                            Source="event.png"
+                            HeightRequest="90"/>
+                        <Label 
+                            Text="События"
                             TextColor="White"
                             HorizontalOptions="Center"
                             FontSize="24"
@@ -364,7 +419,37 @@
                     Opacity="0.5"
                     Margin="0,700,150,0"
                     HorizontalOptions="End"/>
-                <FlexLayout Direction="Row" JustifyContent="SpaceAround" Wrap="Wrap" Margin="0,1500,0,0">
+                <Label 
+                    Text="Астероидное поле"
+                    FontSize="24"
+                    Opacity="0.8"
+                    Margin="0,1500,0,0"
+                    HorizontalOptions="Center"/>
+                <Label 
+                    x:Name="counter"
+                    Text="Счётчик"
+                    Opacity="0.8"
+                    FontSize="24"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,50,0,0"/>
+                <Label 
+                    x:Name="adding"
+                    Text="+1 за астероид"
+                    Opacity="0.8"
+                    FontSize="20"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,20,0,0"/>
+                <Border x:Name="buy" HorizontalOptions="Center" BackgroundColor="#444444" Margin="0,20,0,0" Stroke="White">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="UpdateTapped"/>
+                    </Border.GestureRecognizers>
+                    <Label 
+                        x:Name="update"
+                        Text="Улучшить: 100"
+                        HorizontalTextAlignment="Center"
+                        Margin="10"/>
+                </Border>
+                <FlexLayout x:Name="astersbox" Direction="Row" JustifyContent="SpaceAround" Wrap="Wrap" Margin="0,100,0,0">
                     <Image 
                         x:Name="easter2"
                         BindingContext="0"
@@ -426,13 +511,6 @@
                         </Image.GestureRecognizers>
                     </Image>
                 </FlexLayout>
-                <Label 
-                    x:Name="counter"
-                    Text="Счётчик"
-                    FontSize="24"
-                    HorizontalTextAlignment="Center"
-                    Margin="0,30,0,0"
-                    Opacity="0"/>
 
                 <VerticalStackLayout Margin="100,3000,0,0">
                     <Image 

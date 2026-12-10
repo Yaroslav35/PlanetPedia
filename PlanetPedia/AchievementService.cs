@@ -95,7 +95,8 @@ namespace PlanetPedia
                             VerticalOptions = LayoutOptions.Start,
                             Stroke = Colors.White,
                             Background = Color.FromRgba(80, 80, 80, 205),
-                            Opacity = 0
+                            Opacity = 0,
+                            ZIndex = 999
                         };
                         main.Children.Add(bor);
                         HorizontalStackLayout hor = new HorizontalStackLayout();
@@ -146,7 +147,8 @@ namespace PlanetPedia
                             VerticalOptions = LayoutOptions.Start,
                             Stroke = Colors.White,
                             Background = Color.FromRgba(80, 80, 80, 205),
-                            Opacity = 0
+                            Opacity = 0,
+                            ZIndex = 999
                         };
                         main.Children.Add(bor);
                         HorizontalStackLayout hor = new HorizontalStackLayout();
@@ -421,7 +423,8 @@ namespace PlanetPedia
                 VerticalOptions = LayoutOptions.Start,
                 Stroke = Colors.White,
                 Background = Color.FromRgba(80, 80, 80, 205),
-                Opacity = 0
+                Opacity = 0,
+                ZIndex = 999
             };
             main.Children.Add(bor);
             HorizontalStackLayout hor = new HorizontalStackLayout();

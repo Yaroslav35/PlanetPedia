@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace PlanetPedia;
 
 public partial class planetsnew : ContentPage
@@ -8,16 +10,36 @@ public partial class planetsnew : ContentPage
     List<string> unique = new List<string>();
     string empty = "sunmoons.txt";
     List<Image> asteroids = new List<Image>();
+    List<Image> zonds = new List<Image>();
 
     List<string> asters = new List<string>() {"asteroid1.png", "asteroid2.png" , "asteroid3.png" , "asteroid4.png" , "asteroid5.png" };
+    List<VisualElement> comps = new List<VisualElement>();
+    bool mainSplash = true;
     public planetsnew()
 	{
 		InitializeComponent();
-        Preferences.Set("allow_achievement", true);
+        Preferences.Set("allow_achievement", false);
+        Preferences.Set("allow_splash", false);
+        mainSplash = Preferences.Get("mainSplash", true);
+        zonds = new List<Image>() {venus13, orion, iss, junona, cassini, newhorizontes};
+
+        splash.IsVisible = false;
+        foreach(VisualElement el in main) if (el != splash) comps.Add(el);
 
 #if ANDROID || IOS
             Notificate();
 #endif
+
+#if DEBUG
+        debugmode.IsVisible = true;
+#endif
+
+        if (!Preferences.Get("quick", true))
+        {
+            arrow.Rotation += 180;
+            quickroad.Margin = new Thickness(10, 92, -43, 10);
+            quicksett.Margin = new Thickness(10, 40, -43, 10);
+        }
 
         //рандомна€ генераци€ по€сов астероидов
         Random rand = new Random();
@@ -77,7 +99,75 @@ public partial class planetsnew : ContentPage
         Update();
         LateUpdate();
         Rot();
+
+        //Hover hover = new Hover();
+        //hover.ImageHover(sun);
+
+        if (mainSplash) ShowSplash();
+        else
+        {
+            Preferences.Set("allow_achievement", true);
+            Preferences.Set("allow_splash", true);
+        }
 	}
+    private async void hide(object sender, EventArgs e)
+    {
+        if(Preferences.Get("quick", true))
+        {
+            Preferences.Set("quick", false);
+            for(int i = 13; i >= -43; i-=10)
+            {
+                await Task.Delay(10);
+                arrow.Rotation += 30;
+                quickroad.Margin = new Thickness(10, 92, i, 10);
+                quicksett.Margin = new Thickness(10, 40, i, 10);
+            }
+            await Task.Delay(10);
+            quickroad.Margin = new Thickness(10, 92, -53, 10);
+            quicksett.Margin = new Thickness(10, 40, -53, 10);
+        }
+        else
+        {
+            Preferences.Set("quick", true);
+            for (int i = -43; i <= 13; i += 10)
+            {
+                await Task.Delay(10);
+                arrow.Rotation += 30;
+                quickroad.Margin = new Thickness(10, 92, i, 10);
+                quicksett.Margin = new Thickness(10, 40, i, 10);
+            }
+        }
+            
+    }
+    private async void ShowSplash()
+    {
+        foreach (VisualElement el in comps) el.IsVisible = false;
+        splash.IsVisible = true;
+        this.BackgroundColor = Colors.Black;
+        splash.Source = "mainsplash.gif";
+
+        await Task.Delay(2000);
+
+        for (float i = 1; i >= 0; i -= 0.1f)
+        {
+            splash.Opacity = i;
+            await Task.Delay(50);
+        }
+        splash.IsVisible = false;
+        foreach (VisualElement el in comps)
+        {
+            el.IsVisible = true;
+            el.Opacity = 0;
+        }
+        for (float i = 0; i <= 1; i += 0.1f)
+        {
+            foreach (VisualElement el in comps) el.Opacity = i;
+            await Task.Delay(50);
+        }
+
+        Preferences.Set("allow_achievement", true);
+        Preferences.Set("allow_splash", true);
+    }
 
     private void TapGestureRecognizer_Tapped(object? sender, TappedEventArgs e)
     {
@@ -235,7 +325,11 @@ public partial class planetsnew : ContentPage
 
     private async void spaceb_Clicked(object sender, EventArgs e)
     {
-        if (unique.Count >= 5) await Navigation.PushAsync(new spacenew());
+        int need = 5;
+#if DEBUG
+        need = 0;
+#endif
+        if (unique.Count >= need) await Navigation.PushAsync(new spacenew());
         else
         {
             redtext();
@@ -394,14 +488,35 @@ public partial class planetsnew : ContentPage
             foreach (string test in Preferences.Get("tests", "").Split(";")) if (!unique.Contains(test)) unique.Add(test);
             if (unique.Count > 0) unique.RemoveAt(0);
 
+            if (Preferences.Get("zonds", true)) foreach (Image el in zonds) el.Opacity = 1;
+            else foreach (Image el in zonds) el.Opacity = 0;
+
             astro.Rotation += 1;
             spacei.Rotation += 0.5;
-            camerab.Rotation += 1;
+            roadb.Rotation += 1;
             settingsb.Rotation += 1;
+            quicksett.Rotation += 1;
+            quickroad.Rotation += 1;
             foreach (Image img in asteroids) img.Rotation += 1;
 
-            if (Math.Round(scrollview.ScrollY / 100, 1) <= 6) scroll.Opacity = 0;
-            else scroll.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1);
+            if (Math.Round(scrollview.ScrollY / 100, 1) <= 6)
+            {
+                scroll.IsVisible = false;
+                arrow.IsVisible = false;
+                quicksett.IsVisible = false;
+                quickroad.IsVisible = false;
+            }
+            else
+            {
+                quicksett.IsVisible = true;
+                quickroad.IsVisible = true;
+                scroll.IsVisible = true;
+                arrow.IsVisible = true;
+                scroll.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1);
+                quicksett.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1);
+                quickroad.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1);
+                arrow.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1) / 2;
+            }
 
             scroll.Text = $"–ассто€ние: {Math.Round(scrollview.ScrollY / 100, 2)} ед";
             if (!Preferences.Get("deep", false) && Math.Round(scrollview.ScrollY / 100, 1) >= 300) Preferences.Set("deep", true);
@@ -443,27 +558,31 @@ public partial class planetsnew : ContentPage
             if (speed > 0)
             {
                 await Task.Delay((int)(100 / speed));
+                int mult = 1;
 
-                earthbox.Rotation += 0.1f;
-                earth.Rotation -= 0.1f;
-                marsbox.Rotation += 0.1f;
-                mars.Rotation -= 0.1f;
-                jupiterbox.Rotation += 0.1f;
-                jupiter.Rotation -= 0.1f;
-                saturnbox.Rotation += 0.1f;
-                saturn.Rotation -= 0.1f;
-                uranusbox.Rotation += 0.1f;
-                uranus.Rotation -= 0.1f;
-                neptunebox.Rotation += 0.1f;
-                neptune.Rotation -= 0.1f;
+                bool allowRot = Preferences.Get("allow_rot", true);
+                bool reverse = Preferences.Get("reverse", false);
+
+                if (reverse) mult = -1;
+                else mult = 1;
+
+                if (allowRot)
+                {
+                    earthbox.Rotation += 0.1f * mult;
+                    earth.Rotation -= 0.1f * mult;
+                    marsbox.Rotation += 0.1f * mult;
+                    mars.Rotation -= 0.1f * mult;
+                    jupiterbox.Rotation += 0.1f * mult;
+                    jupiter.Rotation -= 0.1f * mult;
+                    saturnbox.Rotation += 0.1f * mult;
+                    saturn.Rotation -= 0.1f * mult;
+                    uranusbox.Rotation += 0.1f * mult;
+                    uranus.Rotation -= 0.1f * mult;
+                    neptunebox.Rotation += 0.1f * mult;
+                    neptune.Rotation -= 0.1f;
+                }
             }
         }
-    }
-
-    private async void camera_Tapped(object sender, EventArgs e)
-    {
-        var cameraPermission = await CheckAndRequestPermission<Permissions.Camera>();
-        if (cameraPermission == PermissionStatus.Granted) await Navigation.PushAsync(new camera());
     }
     private void settings_Tapped(object sender, EventArgs e)
     {
@@ -483,6 +602,10 @@ public partial class planetsnew : ContentPage
         tresimage.Opacity = 1;
         if (!Preferences.Get("tres", false)) Preferences.Set("tres", true);
     }
+    private void roadb_Tapped(object sender, TappedEventArgs e)
+    {
+        Navigation.PushAsync(new road());
+    }
     private async void Notificate()
     {
         if (Preferences.Get("daily_notification", true))
@@ -496,5 +619,11 @@ public partial class planetsnew : ContentPage
                     notificationId: 1
                 );
         }
+    }
+
+    private void ContentPage_SizeChanged(object sender, EventArgs e)
+    {
+        splash.WidthRequest = Math.Min(500, 0.8*Window.Width);
+        splash.HeightRequest = splash.WidthRequest;
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 using System.Xml;
 
 namespace PlanetPedia;
@@ -8,6 +9,10 @@ public partial class spacenew : ContentPage
     int lvl = 1;
     int expe = 0;
     bool run = false;
+    bool appear;
+    int asteroids = 0;
+    int perclick = 1;
+    List<int> costs = new List<int>() { 0, 30, 100, 180, 250, 350, 480, 620, 800, 1000 };
 
     List<VisualElement> asters = new List<VisualElement>();
     List<float> asterrots = new List<float>();
@@ -15,12 +20,58 @@ public partial class spacenew : ContentPage
     public spacenew()
 	{
 		InitializeComponent();
-	}
+        appear = true;
+
+        if (!Preferences.Get("quick", true))
+        {
+            arrow.Rotation += 180;
+            quickroad.Margin = new Thickness(10, 92, -43, 10);
+            quicksett.Margin = new Thickness(10, 40, -43, 10);
+        }
+    }
+    private async void hide(object sender, EventArgs e)
+    {
+        if (Preferences.Get("quick", true))
+        {
+            Preferences.Set("quick", false);
+            for (int i = 13; i >= -43; i -= 10)
+            {
+                await Task.Delay(10);
+                arrow.Rotation += 30;
+                quickroad.Margin = new Thickness(10, 92, i, 10);
+                quicksett.Margin = new Thickness(10, 40, i, 10);
+            }
+            await Task.Delay(10);
+            quickroad.Margin = new Thickness(10, 92, -53, 10);
+            quicksett.Margin = new Thickness(10, 40, -53, 10);
+        }
+        else
+        {
+            Preferences.Set("quick", true);
+            for (int i = -43; i <= 13; i += 10)
+            {
+                await Task.Delay(10);
+                arrow.Rotation += 30;
+                quickroad.Margin = new Thickness(10, 92, i, 10);
+                quicksett.Margin = new Thickness(10, 40, i, 10);
+            }
+        }
+
+    }
 
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
         run = false;
+        appear = false;
+    }
+    private void settings_Tapped(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new settings());
+    }
+    private void roadb_Tapped(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new road());
     }
     protected override void OnAppearing()
     {
@@ -29,7 +80,15 @@ public partial class spacenew : ContentPage
         if(Preferences.Get("gotkey", false)) key.IsVisible = false;
         else key.IsVisible = true;
 
-        run = true;
+        asteroids = Preferences.Get("asteroids", 0);
+        perclick = Preferences.Get("perclick", 1);
+        counter.Text = $"Разрушено астероидов: {asteroids}";
+        adding.Text = $"+{perclick} за астероид";
+
+        if (perclick != costs.Count) update.Text = $"Улучшение: {costs[perclick]}";
+        else update.Text = "Улучшение MAX";
+
+            run = true;
         List<int> days = new List<int>();
         List<string> dates = Preferences.Get("dates", "").Split(";").ToList();
         if (!dates.Contains(DateTime.Now.ToString("dd.MM.yyyy")))
@@ -92,7 +151,17 @@ public partial class spacenew : ContentPage
         asterpic = new List<string>() { "asterlvl2.png", "asterlvl4.png", "asterlvl6.png", "asterlvl8.png", "asterlvl9.png", "asterlvl11.png" };
 
         rotate();
+        Learn();
         eartheaster();
+    }
+
+    private async void Learn()
+    {
+        await Task.Delay(30000);
+        string learn = Preferences.Get("learn", "");
+
+        if (!learn.Contains("space") && appear) learn += "space;";
+        Preferences.Set("learn", learn);
     }
 
     private void scrollview_Scrolled(object sender, ScrolledEventArgs e)
@@ -145,6 +214,28 @@ public partial class spacenew : ContentPage
         while(run)
         {
             await Task.Delay(10);
+
+            //видимость скролла
+            double dist = Math.Round(scrollview.ScrollY / 100, 2);
+            if (dist <= 6)
+            {
+                scroll.IsVisible = false;
+                quicksett.IsVisible = false;
+                quickroad.IsVisible = false;
+                arrow.IsVisible = false;
+            }
+            else
+            {
+                quicksett.IsVisible = true;
+                quickroad.IsVisible = true;
+                scroll.IsVisible = true;
+                arrow.IsVisible = true;
+                scroll.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1);
+                quicksett.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1);
+                quickroad.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1);
+                arrow.Opacity = Math.Min(1 - 2.0 / Math.Round(scrollview.ScrollY / 100, 1), 1) / 2;
+            }
+
             solarticks++;
 
             List<string> dates = Preferences.Get("dates", "").Split(";").ToList();
@@ -154,9 +245,12 @@ public partial class spacenew : ContentPage
                 rewardlbl.Text = (tomorrow - DateTime.Now).ToString(@"hh\:mm\:ss");
             }
 
+            quickroad.Rotation += 0.1f;
+            quicksett.Rotation += 0.1f;
             lvlpic.Rotation += 0.1;
             rot1.Rotation += 0.1;
             rot2.Rotation += 0.1;
+            rot5.Rotation += 0.1;
             rot3.Rotation += 1;
             rot4.Rotation += 0.05;
             easter8.Rotation += 0.05f;
@@ -195,42 +289,88 @@ public partial class spacenew : ContentPage
     private async void boomTapped(object sender, EventArgs e)
     {
         int ind = int.Parse((sender as VisualElement).BindingContext.ToString());
-        (asters[ind] as Image).Source = "supernova.png";
-        asterrots[ind] = 0;
-        Preferences.Set("asteroids", Preferences.Get("asteroids",0) + 1);
-        CounterAnim();
 
-        await Task.Delay(200);
-        asters[ind].Opacity = 0;
-
-        await Task.Delay(10000);
-        asters[ind].Opacity = 1;
-        asterrots[ind] = 0.1f;
-        (asters[ind] as Image).Source = asterpic[ind];
-    }
-    private async void CounterAnim()
-    {
-        counter.Text = $"Разрушено {Preferences.Get("asteroids",0)} астероидов";
-        float tr = 0;
-        counter.Opacity = 0;
-        while (tr <= 1f)
+        if((asters[ind] as Image).Opacity != 0 && (asters[ind] as Image).Source != ImageSource.FromFile("supernova.png"))
         {
-            counter.Opacity = tr;
-            tr += 0.1f;
-            await Task.Delay(15);
+            (asters[ind] as Image).Source = ImageSource.FromFile("supernova.png");
+            asterrots[ind] = 0;
+            asteroids += perclick;
+            Preferences.Set("asteroids", asteroids);
+            counter.Text = $"Разрушено астероидов: {asteroids}";
+
+            await Task.Delay(200);
+            asters[ind].Opacity = 0;
+            (asters[ind] as Image).Source = asterpic[ind];
+
+            await Task.Delay(10000);
+            
+            for(float tr = 0f; tr <= 1f; tr += 0.1f)
+            {
+                await Task.Delay(20);
+                asters[ind].Opacity = tr;
+            }
+
+            asterrots[ind] = 0.1f;
         }
-        await Task.Delay(300);
-        while (tr >= 0f)
+    }
+    private async void UpdateTapped(object sender, EventArgs e)
+    {
+        if (costs.Count != perclick)
         {
-            counter.Opacity = tr;
-            tr -= 0.1f;
-            await Task.Delay(10);
+            if (asteroids >= costs[perclick])
+            {
+                update.TextColor = Colors.LightGreen;
+                buy.Stroke = Colors.LightGreen;
+                asteroids -= costs[perclick];
+                perclick++;
+
+                counter.Text = $"Разрушено астероидов: {asteroids}";
+                adding.Text = $"+{perclick} за астероид";
+                if (perclick != costs.Count) update.Text = $"Улучшение: {costs[perclick]}";
+                else update.Text = "Улучшение MAX";
+
+                Preferences.Set("asteroids", asteroids);
+                Preferences.Set("perclick", perclick);
+
+                await Task.Delay(300);
+                update.TextColor = Colors.White;
+                buy.Stroke = Colors.White;
+            }
+        }
+        else
+        {
+            if (costs.Count != perclick)
+            {
+                update.TextColor = Colors.Salmon;
+                buy.Stroke = Colors.Salmon;
+                for (int i = 0; i <= 5; i++)
+                {
+                    buy.Margin = new Thickness(i, 20, 0, 0);
+                    await Task.Delay(10);
+                }
+                for (int i = 5; i <= -5; i--)
+                {
+                    buy.Margin = new Thickness(i, 20, 0, 0);
+                    await Task.Delay(10);
+                }
+                for (int i = -5; i <= 0; i++)
+                {
+                    buy.Margin = new Thickness(i, 20, 0, 0);
+                    await Task.Delay(10);
+                }
+                update.TextColor = Colors.White;
+                buy.Stroke = Colors.White;
+            }
         }
     }
 
     private void pulsarClicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new card("pulsar.txt", "sunmoons.txt", true, 0));
+    }
+    private void eventClicked(object sender, EventArgs e)
+    {
+        Navigation.PushAsync(new eventpage());
     }
     private void cometClicked(object sender, EventArgs e)
     {
